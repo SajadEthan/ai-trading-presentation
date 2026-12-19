@@ -572,7 +572,6 @@
           <div class="candle-panel art-panel will-reveal" style="--reveal-delay:220ms">
             <div class="canvas-card candle-canvas-wrap">
               <canvas id="candle-canvas" aria-label="نمودار کندل تعاملی نمونه"></canvas>
-              <div class="canvas-card__top"><span class="fake-badge">نمونه فرضی</span><span class="badge badge--blue">تعاملی</span></div>
               <div class="canvas-card__caption">برای دیدن قیمت شروع، پایان، بالا و پایین، روی کندل حرکت کن.</div>
               <div class="tooltip-card" id="candle-tooltip" role="status">
                 <h4>کندل نمونه</h4>
@@ -633,7 +632,6 @@
           <div class="neural-panel panel will-reveal" style="--reveal-delay:180ms">
             <div class="canvas-card neural-canvas-wrap">
               <canvas id="neural-canvas" aria-label="نمایش شبکه‌ی عصبی نمونه"></canvas>
-              <div class="canvas-card__top"><span class="fake-badge">نمایش مفهومی</span><span class="badge">۵ مرحله</span></div>
             </div>
             <div class="neural-legend">
               <span><i></i>داده</span><span><i class="is-green"></i>مدل</span><span><i class="is-amber"></i>تصمیم</span>
@@ -892,7 +890,6 @@
           <div class="demo-body">
             <div class="demo-canvas-wrap">
               <canvas id="spider-canvas" aria-label="چارت تکنیکال خودکار نمونه"></canvas>
-              <div class="canvas-card__top"><span class="badge badge--blue">تحلیل تکنیکال</span><span class="badge badge--ghost">رسم مفهومی</span></div>
             </div>
             <div class="demo-controls" role="group" aria-label="لایه‌های چارت">
               <button class="demo-btn is-on" type="button" data-spider-toggle="trend">خط روند</button>
@@ -910,7 +907,6 @@
           <div class="demo-body">
             <div class="demo-canvas-wrap">
               <canvas id="tickeron-canvas" aria-label="تشخیص الگو و سیگنال نمونه"></canvas>
-              <div class="canvas-card__top"><span class="badge badge--blue">الگوی قیمتی</span><span class="badge badge--amber">سیگنال نمونه</span></div>
             </div>
             <div class="demo-controls" role="group" aria-label="لایه‌های تشخیص الگو">
               <button class="demo-btn is-on" type="button" data-tickeron-toggle="pattern">نمایش الگو</button>
@@ -1121,12 +1117,12 @@
                   <g class="balance-pan balance-pan--con">
                     <path d="M146 82 V134" stroke="rgba(255,92,122,.6)" stroke-width="2"/>
                     <path d="M94 136 Q146 184 198 136 Z" fill="url(#pan-con)" stroke="rgba(255,92,122,.55)" stroke-width="2"/>
-                    <text x="146" y="118" text-anchor="middle" fill="#ffc6d1" font-size="22" font-family="Vazirmatn, Tahoma, sans-serif">محدودیت‌ها</text>
+                    <text x="146" y="120" text-anchor="middle" fill="#ffc6d1" font-size="30" font-family="Vazirmatn, Tahoma, sans-serif">محدودیت‌ها</text>
                   </g>
                   <g class="balance-pan balance-pan--pro">
                     <path d="M754 82 V134" stroke="rgba(0,214,143,.6)" stroke-width="2"/>
                     <path d="M702 136 Q754 184 806 136 Z" fill="url(#pan-pro)" stroke="rgba(0,214,143,.55)" stroke-width="2"/>
-                    <text x="754" y="118" text-anchor="middle" fill="#b8ffe8" font-size="22" font-family="Vazirmatn, Tahoma, sans-serif">مزیت‌ها</text>
+                    <text x="754" y="120" text-anchor="middle" fill="#b8ffe8" font-size="30" font-family="Vazirmatn, Tahoma, sans-serif">مزیت‌ها</text>
                   </g>
                 </g>
               </svg>
@@ -1724,6 +1720,7 @@
     let running = false;
     let autoTimer = 0;
     let autoOn = false;
+    let startDelay = 0;
     let lastTime = 0;
     let clock = 0;
 
@@ -1919,6 +1916,7 @@
     }
 
     function setStep(next, fromAuto = false) {
+      window.clearTimeout(startDelay);
       activeStep = ((next % 5) + 5) % 5;
       syncStep();
       if (fromAuto && activeStep === 4) stopAuto();
@@ -1968,16 +1966,24 @@
         activeStep = 0;
         resize();
         syncStep();
-        if (!prefersReduced()) raf = window.requestAnimationFrame(frame);
+        if (!prefersReduced()) {
+          raf = window.requestAnimationFrame(frame);
+          window.clearTimeout(startDelay);
+          startDelay = window.setTimeout(() => {
+            if (running && !autoOn) startAuto();
+          }, 620);
+        }
       },
       stop() {
         running = false;
         stopAuto();
+        window.clearTimeout(startDelay);
         window.cancelAnimationFrame(raf);
       },
       destroy() {
         running = false;
         stopAuto();
+        window.clearTimeout(startDelay);
         window.cancelAnimationFrame(raf);
         ro.disconnect();
       }
@@ -2257,7 +2263,7 @@
       const { ctx, width, height } = view;
       ctx.clearRect(0, 0, width, height);
       drawGrid(ctx, width, height, { cols: 7, rows: 5, color: 'rgba(122, 170, 255, 0.06)' });
-      const box = { x: 46, y: 42, w: width - 92, h: height - 88 };
+      const box = { x: 46, y: 42, w: width - 92, h: height - 196 };
       const geom = candleGeometry(candles, box, 0.09, 1);
       drawCandleSeries(ctx, geom, { progress: 1, line: false, alpha: 0.94 });
 
@@ -2297,10 +2303,10 @@
       }
 
       if (state.signal) {
-        const cardW = 270;
+        const cardW = Math.min(270, width - 40);
         const cardH = 112;
         const cardX = 20;
-        const cardY = 18;
+        const cardY = Math.max(18, height - 142);
         const pulse = 0.5 + 0.5 * Math.sin(time * 2.1);
         ctx.save();
         roundRect(ctx, cardX, cardY, cardW, cardH, 18);
@@ -3312,7 +3318,7 @@
           <div><h2 id="help-title">راهنمای کلیدها</h2><p>ارائه با ماوس، لمس و کیبورد قابل کنترل است.</p></div>
           <button class="overlay-close" type="button" data-overlay-close aria-label="بستن راهنما">×</button>
         </div>
-        <div class="help-grid">${rows}<div class="help-row"><span>انیمیشن‌ها</span><span class="help-keys"><button class="demo-btn" id="motion-toggle" type="button">${motionLabel}</button></span></div></div>
+        <div class="help-grid"><div class="help-row"><span>انیمیشن‌ها</span><span class="help-keys"><button class="demo-btn" id="motion-toggle" type="button">${motionLabel}</button></span></div>${rows}</div>
         <p class="help-note">در حالت راست‌به‌چپ، کلید چپ اسلاید بعدی و کلید راست اسلاید قبلی است. عدد را بزن و با Enter برو؛ مثلاً ۷ و Enter. روی موبایل هم می‌توانی افقی بکشی. نشانی هر اسلاید در URL است: <span class="mono" dir="ltr">#/slide-7</span></p>
         <p class="help-note">اگر آیفون در حالت «کاهش حرکت» باشد، انیمیشن‌ها ساده و ایستا می‌شوند؛ با دکمه‌ی بالا می‌توانی همین‌جا روشنشان کنی.</p>
       </div>`;
