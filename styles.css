@@ -765,9 +765,9 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
 .help-note { max-width: 900px; margin: 18px auto 0; color: var(--muted); font-size: 18px; text-align: center; line-height: 1.7; }
 .help-overlay .overlay-head { max-width: 900px; margin-left: auto; margin-right: auto; width: 100%; }
 
-/* ---------- Mobile flow: under 768px ---------- */
-@media (max-width: 767px) {
-  html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+/* ---------- Mobile flow: phones and touch devices ---------- */
+@media (max-width: 767px), (hover: none) and (pointer: coarse), (max-width: 1024px) and (max-height: 800px) {
+  html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   body { font-size: 19px; }
   .app { height: auto; min-height: 100vh; overflow: visible; }
   .ambient { position: fixed; }
@@ -785,9 +785,9 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
   .icon-btn { width: 34px; height: 34px; border-radius: 10px; }
   .icon-btn svg { width: 18px; height: 18px; }
   #overview-btn, #presenter-btn, #laser-btn { display: none; }
-  .stage-zone { position: relative; inset: auto; display: block; overflow: visible; padding-top: 0; }
-  .presentation { width: 100%; height: auto; transform: none !important; direction: rtl; }
-  .slide { position: relative; inset: auto; width: 100%; height: auto; min-height: calc(100vh - 122px); overflow: visible; display: none; padding: 0; border-radius: 0; transition: opacity .35s ease; transform: none; }
+  .stage-zone { position: relative; inset: auto; display: block; overflow: visible; padding-top: 0; touch-action: pan-y; }
+  .presentation { width: 100%; height: auto; transform: none !important; direction: rtl; touch-action: pan-y; }
+  .slide { position: relative; inset: auto; width: 100%; height: auto; min-height: calc(100vh - 122px); overflow: visible; display: none; padding: 0; border-radius: 0; transition: opacity .35s ease; transform: none; touch-action: pan-y; }
   .slide.is-active { display: block; opacity: 1; visibility: visible; }
   .slide__content { height: auto; min-height: calc(100vh - 122px); padding: 28px 18px 96px; display: block; }
   .slide__art-img { opacity: .11; }
@@ -838,7 +838,7 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
   .neural-controls .btn { font-size: 15px; }
   .neural-legend { font-size: 14px; padding: 0 14px 12px; }
   .usecase-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 14px; margin-top: 18px; }
-  .usecase-card { padding: 18px; border-radius: 22px; min-height: 220px; transform: none !important; }
+  .usecase-card { padding: 18px 18px 92px; border-radius: 22px; min-height: 270px; transform: none !important; }
   .usecase-card h3 { font-size: 26px; margin-top: 12px; }
   .usecase-card p { font-size: 17px; max-width: 100%; }
   .usecase-icon { width: 44px; height: 44px; border-radius: 14px; }
@@ -849,9 +849,9 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
   .orbit-core { width: 110px; height: 110px; }
   .orbit-core strong { font-size: 16px; }
   .orbit-core span { font-size: 12px; }
-  .orbit-node { width: 112px; padding: 7px 6px; border-radius: 12px; }
-  .orbit-node__name { font-size: 14px; }
-  .orbit-node__cat { font-size: 11px; }
+  .orbit-node { width: 96px; padding: 6px 4px; border-radius: 12px; }
+  .orbit-node__name { font-size: 13px; }
+  .orbit-node__cat { font-size: 10px; }
   .orbit-legend { grid-template-columns: 1fr; margin-top: 14px; }
   .orbit-legend-item { padding: 8px 11px; }
   .orbit-legend-item strong { font-size: 16px; }
@@ -1013,7 +1013,7 @@ button.presenter-next:disabled { opacity: .45; cursor: default; }
 .presenter-next__thumb { background-size: cover; background-position: center; }
 .presenter-next__thumb[style*="url"] { opacity: .9; }
 
-@media (min-width: 768px) {
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine), (min-width: 768px) and (min-height: 801px) and (hover: hover) and (pointer: fine) {
   .orbit-layout { grid-template-columns: .92fr 1.08fr; }
   .orbit-panel { height: 690px; max-height: 100%; }
   .orbit-stage { width: 660px; height: 660px; }
@@ -1024,7 +1024,7 @@ button.presenter-next:disabled { opacity: .45; cursor: default; }
   .overfit-panel .balance-stage { height: 190px; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (hover: none) and (pointer: coarse), (max-width: 1024px) and (max-height: 800px) {
   #presenter-btn, #help-btn { display: grid; }
   #overview-btn, #laser-btn { display: none; }
   .tool-demo { order: -1; }

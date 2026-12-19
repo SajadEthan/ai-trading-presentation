@@ -22,6 +22,13 @@
   const overlayRoot = $('#overlay-root');
   const toastEl = $('#toast');
   const TOTAL = 15;
+  const coarsePointer = window.matchMedia('(hover: none) and (pointer: coarse)');
+
+  function isMobileView() {
+    return window.innerWidth < 768
+      || coarsePointer.matches
+      || (window.innerWidth <= 1024 && window.innerHeight <= 800);
+  }
 
   function mulberry32(seed) {
     let a = seed >>> 0;
@@ -118,9 +125,15 @@
   }
 
   function observeResize(elements, callback) {
-    const ro = new ResizeObserver(() => callback());
-    elements.forEach((el) => { if (el) ro.observe(el); });
-    return ro;
+    if (typeof window.ResizeObserver === 'function') {
+      const observer = new ResizeObserver(() => callback());
+      elements.forEach((el) => { if (el) observer.observe(el); });
+      return observer;
+    }
+    window.addEventListener('resize', callback);
+    return {
+      disconnect() { window.removeEventListener('resize', callback); }
+    };
   }
 
   /* ------------------------------------------------------------------------
@@ -1291,9 +1304,16 @@
   }
 
   function createScene(root, setup) {
-    const ac = new AbortController();
+    const ac = typeof window.AbortController === 'function' ? new AbortController() : null;
+    const registered = [];
     const on = (el, event, handler, options = {}) => {
-      if (el) el.addEventListener(event, handler, { ...options, signal: ac.signal });
+      if (!el) return;
+      if (ac) {
+        el.addEventListener(event, handler, { ...options, signal: ac.signal });
+      } else {
+        el.addEventListener(event, handler, options);
+        registered.push([el, event, handler, options]);
+      }
     };
     const env = { root, on, ac };
     const handlers = setup(env) || {};
@@ -1311,7 +1331,8 @@
       },
       destroy() {
         if (handlers.destroy) handlers.destroy();
-        ac.abort();
+        if (ac) ac.abort();
+        else registered.forEach(([el, event, handler, options]) => el.removeEventListener(event, handler, options));
         if (running) {
           running = false;
           if (handlers.stop) handlers.stop();
@@ -3121,7 +3142,7 @@
   }
 
   function fitStage() {
-    if (window.innerWidth < 768) {
+    if (isMobileView()) {
       stage.style.setProperty('--stage-scale', '1');
       return;
     }
@@ -3191,7 +3212,7 @@
     }
     saveLastSlide(slide.id);
     refreshPresenter();
-    if (window.innerWidth < 768) {
+    if (isMobileView()) {
       window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
     }
   }
@@ -3279,6 +3300,7 @@
         </div>
         <div class="help-grid">${rows}</div>
         <p class="help-note">در حالت راست‌به‌چپ، کلید چپ اسلاید بعدی و کلید راست اسلاید قبلی است. عدد را بزن و با Enter برو؛ مثلاً ۷ و Enter. روی موبایل هم می‌توانی افقی بکشی. نشانی هر اسلاید در URL است: <span class="mono" dir="ltr">#/slide-7</span></p>
+        <p class="help-note">اگر آیفون در حالت «کاهش حرکت» باشد، انیمیشن‌ها طبق تنظیمات ساده و ایستا می‌شوند.</p>
       </div>`;
     const closeBtn = $('[data-overlay-close]', overlayHost);
     if (closeBtn) closeBtn.focus({ preventScroll: true });
@@ -3674,7 +3696,7 @@
 
     let touchStart = null;
     document.addEventListener('touchstart', (event) => {
-      if (window.innerWidth >= 900) return;
+      if (!isMobileView()) return;
       if (isEditableTarget(event.target) || isActionTarget(event.target)) return;
       const touch = event.changedTouches && event.changedTouches[0];
       if (!touch) return;
