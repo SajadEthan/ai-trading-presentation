@@ -83,6 +83,8 @@ body {
   text-rendering: optimizeLegibility;
   font-variant-numeric: proportional-nums;
 }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a { touch-action: manipulation; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -785,10 +787,10 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
   .icon-btn { width: 34px; height: 34px; border-radius: 10px; }
   .icon-btn svg { width: 18px; height: 18px; }
   #overview-btn, #presenter-btn, #laser-btn { display: none; }
-  .stage-zone { position: absolute; top: 58px; top: calc(58px + env(safe-area-inset-top)); left: 0; right: 0; bottom: 0; display: block; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 0; touch-action: pan-y; overscroll-behavior: contain; z-index: 10; }
-  .presentation { width: 100%; height: auto; transform: none !important; direction: rtl; touch-action: pan-y; }
-  .slide { position: relative; inset: auto; width: 100%; height: auto; min-height: 0; max-height: 0; overflow: hidden; display: block; padding: 0; border-radius: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease; transform: none; touch-action: pan-y; }
-  .slide.is-active { display: block; min-height: calc(100vh - 58px); min-height: calc(100vh - 58px - env(safe-area-inset-top)); min-height: calc(100dvh - 58px - env(safe-area-inset-top)); max-height: none; overflow: visible; opacity: 1; visibility: visible; pointer-events: auto; }
+  .stage-zone { position: absolute; top: 58px; top: calc(58px + env(safe-area-inset-top)); left: 0; right: 0; bottom: 0; display: block; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 0; touch-action: pan-y pinch-zoom; overscroll-behavior: contain; z-index: 10; }
+  .presentation { width: 100%; height: auto; transform: none !important; direction: rtl; touch-action: pan-y pinch-zoom; }
+  .slide { position: relative; inset: auto; width: 100%; height: auto; min-height: 0; max-height: 0; overflow: hidden; display: block; padding: 0; border-radius: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .36s ease, transform .48s cubic-bezier(.2, .78, .2, 1); transform: translate3d(var(--enter-x, 0px), 14px, 0); touch-action: pan-y pinch-zoom; }
+  .slide.is-active { display: block; min-height: calc(100vh - 58px); min-height: calc(100vh - 58px - env(safe-area-inset-top)); min-height: calc(100dvh - 58px - env(safe-area-inset-top)); max-height: none; overflow: visible; opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, 0, 0); }
   .slide__content { height: auto; min-height: calc(100vh - 58px); min-height: calc(100vh - 58px - env(safe-area-inset-top)); min-height: calc(100dvh - 58px - env(safe-area-inset-top)); padding: 22px 16px 118px; display: block; overflow-wrap: anywhere; word-break: break-word; }
   .slide__content * { min-width: 0; }
   .slide__art-img { opacity: .05; }

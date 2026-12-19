@@ -3729,11 +3729,15 @@
 
     let touchStart = null;
     document.addEventListener('touchstart', (event) => {
+      if (event.touches && event.touches.length > 1) { touchStart = null; return; }
       if (!isMobileView()) return;
       if (isEditableTarget(event.target) || isActionTarget(event.target)) return;
       const touch = event.changedTouches && event.changedTouches[0];
       if (!touch) return;
       touchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+    document.addEventListener('touchmove', (event) => {
+      if (event.touches && event.touches.length > 1) touchStart = null;
     }, { passive: true });
     document.addEventListener('touchend', (event) => {
       if (!touchStart) return;
@@ -3756,6 +3760,25 @@
     });
   }
 
+  function initZoomRecovery() {
+    const vv = window.visualViewport;
+    if (!vv || !vv.addEventListener) return;
+    let zoomTimer = 0;
+    const settle = () => {
+      window.clearTimeout(zoomTimer);
+      zoomTimer = window.setTimeout(() => {
+        fitStage();
+        if (Math.abs((vv.scale || 1) - 1) < 0.02) {
+          if (dom.stageZone) dom.stageZone.scrollLeft = 0;
+          window.scrollTo(0, 0);
+        }
+      }, 180);
+    };
+    vv.addEventListener('resize', settle, { passive: true });
+    vv.addEventListener('scroll', settle, { passive: true });
+    window.addEventListener('pageshow', () => { fitStage(); settle(); });
+  }
+
   /* ---------- Boot ---------- */
   function boot() {
     applyMotionClass();
@@ -3771,6 +3794,7 @@
     initOverlays();
     initNavigation();
     initAmbient();
+    initZoomRecovery();
     fitStage();
     updateFullscreenButton();
     const start = initialIndex();
