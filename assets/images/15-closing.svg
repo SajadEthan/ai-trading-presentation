@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".95"><stop stop-color="#0a2a2c"/><stop offset=".55" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00d68f"/><stop offset=".55" stop-color="#57e6ff"/><stop offset="1" stop-color="#398bff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="55"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="450" r="340" fill="#00d68f" opacity=".14" filter="url(#soft)"/>
+  <g opacity=".1" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <g fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity=".9">
+    <path d="M280 690 520 520 700 580 900 370 1080 430 1320 230"/>
+  </g>
+  <g fill="none" stroke="#398bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" opacity=".7">
+    <path d="M1320 230 1380 320M1320 230 1230 180"/>
+  </g>
+  <g fill="#d8ffff" filter="url(#glow)"><circle cx="280" cy="690" r="13"/><circle cx="520" cy="520" r="13"/><circle cx="700" cy="580" r="13"/><circle cx="900" cy="370" r="13"/><circle cx="1080" cy="430" r="13"/><circle cx="1320" cy="230" r="17"/></g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6"><text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / HUMAN IN THE LOOP</text><text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">AI SPEEDS YOU UP — THE DECISION STAYS YOURS</text></g>
+</svg>

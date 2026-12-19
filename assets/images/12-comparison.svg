@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".35" r=".95"><stop stop-color="#0c2244"/><stop offset=".58" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#398bff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="450" r="330" fill="#398bff" opacity=".14" filter="url(#soft)"/>
+  <g opacity=".1" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <g filter="url(#glow)">
+    <rect x="160" y="180" width="1280" height="560" rx="38" fill="#06121f" stroke="#2e5f8f" stroke-width="2"/>
+    <rect x="160" y="180" width="1280" height="86" rx="38" fill="#0a2034"/>
+    <text x="220" y="235" fill="#bfe6ff" font-family="Inter, system-ui, sans-serif" font-size="24" letter-spacing="4">COMPARE — NOT AN OFFICIAL RANKING</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif">
+    <g fill="#89a9c8" font-size="18"><text x="220" y="325">TOOL</text><text x="500" y="325">FOCUS</text><text x="820" y="325">SKILL</text><text x="1050" y="325">AUTOMATION</text></g>
+    <g fill="#e6f2ff" font-size="23" font-weight="600">
+      <text x="220" y="400">Trade Ideas</text><text x="500" y="400">Scanner</text><text x="820" y="400">No-code</text>
+      <text x="220" y="485">TrendSpider</text><text x="500" y="485">Technicals</text><text x="820" y="485">No-code</text>
+      <text x="220" y="570">Tickeron</text><text x="500" y="570">Patterns</text><text x="820" y="570">No-code</text>
+      <text x="220" y="655">QuantConnect</text><text x="500" y="655">Algorithms</text><text x="820" y="655">Code</text>
+    </g>
+    <g fill="none" stroke="#4f79a8" stroke-width="1.5" opacity=".4"><path d="M200 350H1400M200 435H1400M200 520H1400M200 605H1400M200 690H1400"/></g>
+    <g fill="#00d68f"><circle cx="1050" cy="394" r="8"/><circle cx="1074" cy="394" r="8"/><circle cx="1098" cy="394" r="8"/><circle cx="1122" cy="394" r="8"/><circle cx="1146" cy="394" r="8" opacity=".25"/>
+      <circle cx="1050" cy="479" r="8"/><circle cx="1074" cy="479" r="8"/><circle cx="1098" cy="479" r="8"/><circle cx="1122" cy="479" r="8"/><circle cx="1146" cy="479" r="8" opacity=".25"/>
+      <circle cx="1050" cy="564" r="8"/><circle cx="1074" cy="564" r="8"/><circle cx="1098" cy="564" r="8" fill="#ffc857"/><circle cx="1122" cy="564" r="8" opacity=".25"/><circle cx="1146" cy="564" r="8" opacity=".25"/>
+      <circle cx="1050" cy="649" r="8"/><circle cx="1074" cy="649" r="8"/><circle cx="1098" cy="649" r="8"/><circle cx="1122" cy="649" r="8"/><circle cx="1146" cy="649" r="8"/></g>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6"><text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / COMPARISON MATRIX</text><text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">FILTER · SORT · CHECK OFFICIAL SITE BEFORE USE</text></g>
+</svg>

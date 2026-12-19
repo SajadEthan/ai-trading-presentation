@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".95"><stop stop-color="#0c2340"/><stop offset=".58" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#57e6ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".1" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="800" cy="450" r="320" fill="#398bff" opacity=".14" filter="url(#soft)"/>
+  <g stroke="#4f8bd9" stroke-width="2" opacity=".34">
+    <path d="M360 300 610 210M360 300 610 280M360 300 610 360M360 300 610 440M360 300 610 520"/>
+    <path d="M360 400 610 210M360 400 610 280M360 400 610 360M360 400 610 440M360 400 610 520"/>
+    <path d="M360 500 610 210M360 500 610 280M360 500 610 360M360 500 610 440M360 500 610 520"/>
+    <path d="M360 600 610 210M360 600 610 280M360 600 610 360M360 600 610 440M360 600 610 520"/>
+    <path d="M800 210 1060 290M800 280 1060 290M800 360 1060 290M800 440 1060 290M800 520 1060 290M800 600 1060 290"/>
+    <path d="M800 240 1060 420M800 310 1060 420M800 380 1060 420M800 450 1060 420M800 520 1060 420M800 590 1060 420"/>
+    <path d="M800 270 1060 545M800 340 1060 545M800 410 1060 545M800 480 1060 545M800 550 1060 545M800 610 1060 545"/>
+  </g>
+  <g stroke="url(#g)" stroke-width="1.5" opacity=".36">
+    <path d="M610 210 800 240M610 280 800 310M610 360 800 380M610 440 800 450M610 520 800 520M610 210 800 590M610 280 800 270M610 360 800 340"/>
+    <path d="M1060 290 1280 385M1060 420 1280 385M1060 545 1280 385"/>
+  </g>
+  <g fill="#071426" stroke="#57e6ff" stroke-width="5" filter="url(#glow)">
+    <circle cx="360" cy="300" r="20"/><circle cx="360" cy="400" r="20"/><circle cx="360" cy="500" r="20"/><circle cx="360" cy="600" r="20"/>
+    <g stroke="#398bff"><circle cx="610" cy="210" r="18"/><circle cx="610" cy="280" r="18"/><circle cx="610" cy="360" r="18"/><circle cx="610" cy="440" r="18"/><circle cx="610" cy="520" r="18"/></g>
+    <g stroke="#00d68f"><circle cx="800" cy="240" r="18"/><circle cx="800" cy="310" r="18"/><circle cx="800" cy="380" r="18"/><circle cx="800" cy="450" r="18"/><circle cx="800" cy="520" r="18"/><circle cx="800" cy="590" r="18"/></g>
+    <g stroke="#398bff"><circle cx="1060" cy="290" r="18"/><circle cx="1060" cy="420" r="18"/><circle cx="1060" cy="545" r="18"/></g>
+    <g stroke="#ffc857"><circle cx="1280" cy="385" r="24"/><circle cx="1280" cy="385" r="8" fill="#ffc857"/></g>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6">
+    <text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / NEURAL PIPELINE</text>
+    <text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">DATA → FEATURES → HIDDEN LAYERS → PROBABILITY</text>
+  </g>
+</svg>

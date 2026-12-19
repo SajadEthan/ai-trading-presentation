@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".95"><stop stop-color="#111f3f"/><stop offset=".6" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#398bff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".1" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="450" cy="300" r="230" fill="#398bff" opacity=".16" filter="url(#soft)"/>
+  <circle cx="1150" cy="600" r="240" fill="#8a8cff" opacity=".14" filter="url(#soft)"/>
+  <g>
+    <g fill="#071426" stroke="#57e6ff" stroke-width="3">
+      <rect x="170" y="170" width="560" height="260" rx="32"/>
+      <rect x="870" y="170" width="560" height="260" rx="32"/>
+      <rect x="170" y="480" width="560" height="260" rx="32"/>
+      <rect x="870" y="480" width="560" height="260" rx="32"/>
+    </g>
+    <g fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" filter="url(#glow)">
+      <path d="M220 330 330 290 420 320 520 230 630 260 680 210"/>
+      <path d="M930 220 1020 250 1100 215 1180 275 1280 240 1380 270"/>
+    </g>
+    <g stroke="#398bff" stroke-width="2" opacity=".55" fill="none">
+      <circle cx="1100" cy="330" r="102"/><circle cx="1100" cy="330" r="70"/><circle cx="1100" cy="330" r="38"/>
+      <path d="M1100 330 1260 235"/>
+    </g>
+    <g fill="#00d68f" opacity=".75">
+      <rect x="230" y="560" width="70" height="120" rx="10"/><rect x="330" y="590" width="70" height="90" rx="10"/><rect x="430" y="540" width="70" height="140" rx="10"/><rect x="530" y="610" width="70" height="70" rx="10"/>
+    </g>
+    <g fill="#ffc857" opacity=".8">
+      <rect x="930" y="600" width="110" height="16" rx="8"/><rect x="930" y="630" width="250" height="16" rx="8" opacity=".5"/><rect x="930" y="660" width="170" height="16" rx="8" opacity=".35"/>
+    </g>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6">
+    <text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / FOUR CAPABILITIES</text>
+    <text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">ANALYSIS · SCANNING · SIGNALS · RISK</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".3" r=".95"><stop stop-color="#102546"/><stop offset=".58" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#57e6ff"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff5c7a"/><stop offset=".5" stop-color="#8fb8ff"/><stop offset="1" stop-color="#00d68f"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="520" cy="520" r="300" fill="#ffc857" opacity=".1" filter="url(#soft)"/>
+  <g opacity=".1" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <g filter="url(#glow)">
+    <path d="M800 560V250" stroke="#7da9e6" stroke-width="7" stroke-linecap="round"/>
+    <path d="M530 615H1070" stroke="#2f4f77" stroke-width="14" stroke-linecap="round"/>
+    <g transform="rotate(-9 800 260)">
+      <path d="M380 260H1220" stroke="url(#beam)" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+      <circle cx="800" cy="260" r="18" fill="#071326" stroke="#57e6ff" stroke-width="4"/>
+      <g>
+        <path d="M380 260V350" stroke="#ff5c7a" stroke-width="4"/><path d="M280 352Q380 440 480 352Z" fill="rgba(255,92,122,.18)" stroke="#ff5c7a" stroke-width="3"/>
+        <text x="380" y="332" text-anchor="middle" fill="#ffd2db" font-family="Inter, system-ui, sans-serif" font-size="21">LIMITS</text>
+      </g>
+      <g>
+        <path d="M1220 260V350" stroke="#00d68f" stroke-width="4"/><path d="M1120 352Q1220 440 1320 352Z" fill="rgba(0,214,143,.18)" stroke="#00d68f" stroke-width="3"/>
+        <text x="1220" y="332" text-anchor="middle" fill="#bcffe9" font-family="Inter, system-ui, sans-serif" font-size="21">STRENGTHS</text>
+      </g>
+    </g>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M250 800C380 760 480 700 560 630C650 552 760 560 850 500C960 428 1090 440 1200 360C1280 300 1330 250 1350 190" stroke="#ff5c7a" stroke-dasharray="10 10" opacity=".85"/>
+    <path d="M250 800C420 710 600 600 780 470C960 340 1160 280 1350 180" stroke="url(#g)" opacity=".7"/>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6"><text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / OVERFITTING</text><text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">PAST PERFORMANCE ≠ FUTURE PERFORMANCE</text></g>
+</svg>

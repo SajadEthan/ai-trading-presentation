@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".65" cy=".3" r=".95"><stop stop-color="#0b1b45"/><stop offset=".55" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#57e6ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="50"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="560" cy="440" r="320" fill="#5a7dff" opacity=".16" filter="url(#soft)"/>
+  <g opacity=".1" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <g filter="url(#glow)">
+    <rect x="150" y="170" width="610" height="590" rx="34" fill="#050c19" stroke="#2f4c88" stroke-width="2"/>
+    <rect x="840" y="170" width="610" height="590" rx="34" fill="#050c19" stroke="#2a6b69" stroke-width="2"/>
+    <text x="200" y="236" fill="#a8c4ff" font-family="Inter, system-ui, sans-serif" font-size="21" letter-spacing="4">PYTHON / C#</text>
+    <text x="890" y="236" fill="#a8f6e5" font-family="Inter, system-ui, sans-serif" font-size="21" letter-spacing="4">BACKTEST — SAMPLE</text>
+  </g>
+  <g font-family="Inter, Space Mono, monospace" font-size="21" fill="#b5c8e5">
+    <text x="200" y="310"><tspan fill="#6d86ab">#</tspan> algorithm sketch</text>
+    <text x="200" y="360"><tspan fill="#7ec8ff">from</tspan> AlgorithmImports <tspan fill="#7ec8ff">import</tspan> *</text>
+    <text x="200" y="420"><tspan fill="#7ec8ff">class</tspan> <tspan fill="#ffcf7a">MomentumCycle</tspan>(QCAlgorithm):</text>
+    <text x="230" y="470"><tspan fill="#7ec8ff">def</tspan> Initialize(self):</text>
+    <text x="270" y="515">self.AddEquity(<tspan fill="#8ef0c4">"SPY"</tspan>, Daily)</text>
+    <text x="270" y="560">self.EMA(<tspan fill="#8ef0c4">"SPY"</tspan>, <tspan fill="#ffcf7a">20</tspan>)</text>
+    <text x="270" y="605">self.EMA(<tspan fill="#8ef0c4">"SPY"</tspan>, <tspan fill="#ffcf7a">60</tspan>)</text>
+    <text x="230" y="670"><tspan fill="#7ec8ff">def</tspan> OnData(self, bar):</text>
+    <text x="270" y="715">... <tspan fill="#6d86ab"># sample only</tspan></text>
+  </g>
+  <g fill="none" stroke="#4d70a8" stroke-width="1.5" opacity=".4"><path d="M890 300H1400M890 390H1400M890 480H1400M890 570H1400M890 660H1400"/></g>
+  <g fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" filter="url(#glow)">
+    <path d="M900 620C980 600 1020 590 1080 540C1140 490 1170 500 1220 430C1270 360 1310 340 1380 250"/>
+  </g>
+  <g fill="none" stroke="url(#g)" stroke-width="1.8" opacity=".3">
+    <path d="M900 620C980 600 1020 590 1080 540C1140 490 1170 500 1220 430C1270 360 1310 340 1380 250V720H900Z" fill="#00d68f" opacity=".12"/>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6"><text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / ALGORITHMIC TRADING</text><text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">CODE + BACKTEST + DEPLOYMENT — SAMPLE ONLY</text></g>
+</svg>

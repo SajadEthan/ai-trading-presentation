@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".35" cy=".3" r=".95"><stop stop-color="#0e2341"/><stop offset=".55" stop-color="#050b16"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#57e6ff"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1c4f9f"/><stop offset="1" stop-color="#5bbcff"/></linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4f0ff"/><stop offset=".45" stop-color="#7895c0"/><stop offset="1" stop-color="#10213d"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".14" stroke="#5a9dff" stroke-width="1">
+    <path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/>
+  </g>
+  <circle cx="1230" cy="360" r="310" fill="#398bff" opacity=".16" filter="url(#soft)"/>
+  <circle cx="620" cy="560" r="250" fill="#00d68f" opacity=".12" filter="url(#soft)"/>
+  <g>
+    <circle cx="1160" cy="380" r="170" stroke="#57e6ff" stroke-width="2" fill="none" opacity=".55"/>
+    <ellipse cx="1160" cy="380" rx="170" ry="62" stroke="#398bff" stroke-width="1.5" fill="none" opacity=".5"/>
+    <ellipse cx="1160" cy="380" rx="170" ry="62" stroke="#398bff" stroke-width="1.5" fill="none" opacity=".4" transform="rotate(60 1160 380)"/>
+    <ellipse cx="1160" cy="380" rx="170" ry="62" stroke="#398bff" stroke-width="1.5" fill="none" opacity=".4" transform="rotate(120 1160 380)"/>
+    <path d="M1160 210C1224 252 1254 310 1258 380C1254 450 1224 508 1160 550C1096 508 1066 450 1062 380C1066 310 1096 252 1160 210Z" stroke="#00d68f" stroke-width="1.5" fill="none" opacity=".45"/>
+    <g fill="#8ef6ff"><circle cx="1160" cy="210" r="5"/><circle cx="1330" cy="380" r="5"/><circle cx="1160" cy="550" r="5"/><circle cx="990" cy="380" r="5"/></g>
+  </g>
+  <g>
+    <g stroke-width="3">
+      <line x1="900" y1="660" x2="900" y2="540" stroke="#00d68f" opacity=".45"/><rect x="888" y="570" width="24" height="68" rx="4" fill="#00d68f" opacity=".8"/>
+      <line x1="970" y1="610" x2="970" y2="470" stroke="#ff5c7a" opacity=".45"/><rect x="958" y="500" width="24" height="78" rx="4" fill="#ff5c7a" opacity=".8"/>
+      <line x1="1040" y1="540" x2="1040" y2="390" stroke="#00d68f" opacity=".45"/><rect x="1028" y="420" width="24" height="98" rx="4" fill="#00d68f" opacity=".85"/>
+      <line x1="1110" y1="480" x2="1110" y2="320" stroke="#ff5c7a" opacity=".45"/><rect x="1098" y="350" width="24" height="94" rx="4" fill="#ff5c7a" opacity=".8"/>
+      <line x1="1180" y1="430" x2="1180" y2="250" stroke="#00d68f" opacity=".45"/><rect x="1168" y="282" width="24" height="110" rx="4" fill="#00d68f" opacity=".9"/>
+      <line x1="1250" y1="380" x2="1250" y2="200" stroke="#00d68f" opacity=".45"/><rect x="1238" y="230" width="24" height="102" rx="4" fill="#00d68f" opacity=".9"/>
+      <line x1="1320" y1="320" x2="1320" y2="140" stroke="#00d68f" opacity=".45"/><rect x="1308" y="168" width="24" height="112" rx="4" fill="#00d68f" opacity=".95"/>
+      <line x1="1390" y1="265" x2="1390" y2="95" stroke="#00d68f" opacity=".45"/><rect x="1378" y="120" width="24" height="108" rx="4" fill="#00d68f" opacity=".95"/>
+    </g>
+    <path d="M888 640C1010 575 1110 470 1210 395C1275 348 1335 265 1410 195" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  </g>
+  <g>
+    <path d="M640 900C638 750 525 655 395 630C277 607 183 521 181 410C177 286 281 192 410 188C543 184 643 268 650 372C656 430 637 492 607 534L656 568L611 600C600 620 587 640 570 656L533 704L553 780L641 858Z" fill="url(#head)" stroke="#7fb7ff" stroke-width="3" opacity=".96"/>
+    <path d="M424 254C345 263 291 337 286 420L229 470L292 498L290 548L376 598L467 620L501 376Z" fill="#eaf5ff" opacity=".28"/>
+    <path d="M364 420L445 403L448 438L371 452Z" fill="#061120"/>
+    <path d="M372 426L438 413" stroke="#8ff6ff" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
+    <circle cx="592" cy="465" r="104" fill="#06101f" stroke="#57e6ff" stroke-width="11" filter="url(#glow)"/>
+    <circle cx="592" cy="465" r="62" fill="#0a1c33" stroke="#398bff" stroke-width="5"/>
+    <circle cx="592" cy="465" r="16" fill="#a8ffff" filter="url(#glow)"/>
+    <path d="M360 900C371 806 440 743 545 713L640 700L641 900Z" fill="#0a1830" stroke="#4f8fd8" stroke-width="2" opacity=".95"/>
+    <path d="M431 823C501 784 573 779 631 805" stroke="#57e6ff" stroke-width="4" opacity=".35" fill="none"/>
+    <circle cx="476" cy="823" r="8" fill="#57e6ff" filter="url(#glow)"/>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".6">
+    <text x="70" y="84" font-size="22" letter-spacing="6">CONCEPT ART / AI × MARKETS</text>
+    <text x="70" y="838" font-size="17" letter-spacing="4" opacity=".7">SAMPLE VISUAL — NOT A SOFTWARE SCREENSHOT</text>
+  </g>
+</svg>
