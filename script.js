@@ -17,7 +17,13 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const fa = (value) => Number(value).toLocaleString('fa-IR');
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const MOTION_KEY = 'ai-trading-motion';
+  let motionOverride = null;
+  try {
+    const storedMotion = localStorage.getItem(MOTION_KEY);
+    if (storedMotion === 'on' || storedMotion === 'off') motionOverride = storedMotion;
+  } catch (_) { /* private mode */ }
   const stage = $('#presentation');
   const overlayRoot = $('#overlay-root');
   const toastEl = $('#toast');
@@ -28,6 +34,10 @@
     return window.innerWidth < 768
       || coarsePointer.matches
       || (window.innerWidth <= 1024 && window.innerHeight <= 800);
+  }
+  function applyMotionClass() {
+    document.documentElement.classList.toggle('motion-on', motionOverride === 'on');
+    document.documentElement.classList.toggle('motion-off', motionOverride === 'off');
   }
 
   function mulberry32(seed) {
@@ -121,7 +131,9 @@
   }
 
   function prefersReduced() {
-    return reducedMotion;
+    if (motionOverride === 'on') return false;
+    if (motionOverride === 'off') return true;
+    return motionQuery.matches;
   }
 
   function observeResize(elements, callback) {
@@ -1436,8 +1448,9 @@
       // floating particles, gently aware of the pointer
       const px = pointer.x;
       const py = pointer.y;
+      const reduce = prefersReduced();
       particles.forEach((p) => {
-        if (!reducedMotion) {
+        if (!reduce) {
           p.x += p.vx * (dt / 16.7);
           p.y += p.vy * (dt / 16.7);
           const dx = p.x * width - px;
@@ -3213,7 +3226,7 @@
     saveLastSlide(slide.id);
     refreshPresenter();
     if (isMobileView()) {
-      window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+      dom.stageZone.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
     }
   }
 
@@ -3292,17 +3305,30 @@
       const parts = String(keys).split(' + ');
       return `<div class="help-row"><span>${label}</span><span class="help-keys">${parts.map((key) => `<kbd dir="ltr">${key}</kbd>`).join('<span>+</span>')}</span></div>`;
     }).join('');
+    const motionLabel = prefersReduced() ? 'روشن‌کردن انیمیشن‌ها' : 'خاموش‌کردن انیمیشن‌ها';
     overlayHost.innerHTML = `
       <div class="overlay help-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title">
         <div class="overlay-head">
           <div><h2 id="help-title">راهنمای کلیدها</h2><p>ارائه با ماوس، لمس و کیبورد قابل کنترل است.</p></div>
           <button class="overlay-close" type="button" data-overlay-close aria-label="بستن راهنما">×</button>
         </div>
-        <div class="help-grid">${rows}</div>
+        <div class="help-grid">${rows}<div class="help-row"><span>انیمیشن‌ها</span><span class="help-keys"><button class="demo-btn" id="motion-toggle" type="button">${motionLabel}</button></span></div></div>
         <p class="help-note">در حالت راست‌به‌چپ، کلید چپ اسلاید بعدی و کلید راست اسلاید قبلی است. عدد را بزن و با Enter برو؛ مثلاً ۷ و Enter. روی موبایل هم می‌توانی افقی بکشی. نشانی هر اسلاید در URL است: <span class="mono" dir="ltr">#/slide-7</span></p>
-        <p class="help-note">اگر آیفون در حالت «کاهش حرکت» باشد، انیمیشن‌ها طبق تنظیمات ساده و ایستا می‌شوند.</p>
+        <p class="help-note">اگر آیفون در حالت «کاهش حرکت» باشد، انیمیشن‌ها ساده و ایستا می‌شوند؛ با دکمه‌ی بالا می‌توانی همین‌جا روشنشان کنی.</p>
       </div>`;
     const closeBtn = $('[data-overlay-close]', overlayHost);
+    const motionToggle = $('#motion-toggle', overlayHost);
+    if (motionToggle) {
+      motionToggle.addEventListener('click', () => {
+        motionOverride = prefersReduced() ? 'on' : 'off';
+        try { localStorage.setItem(MOTION_KEY, motionOverride); } catch (_) { /* private mode */ }
+        applyMotionClass();
+        if (currentIndex >= 0) mountScene(currentIndex);
+        window.dispatchEvent(new Event('motionchange'));
+        motionToggle.textContent = prefersReduced() ? 'روشن‌کردن انیمیشن‌ها' : 'خاموش‌کردن انیمیشن‌ها';
+        showToast(prefersReduced() ? 'انیمیشن‌ها خاموش شد.' : 'انیمیشن‌ها روشن شد؛ یک اسلاید عقب و جلو بزن.');
+      });
+    }
     if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
 
@@ -3592,6 +3618,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop(); else start();
     });
+    window.addEventListener('motionchange', () => { stop(); start(); });
 
     resize();
     window.addEventListener('resize', resize);
@@ -3725,6 +3752,15 @@
 
   /* ---------- Boot ---------- */
   function boot() {
+    applyMotionClass();
+    const handleMotionChange = () => {
+      if (motionOverride !== null) return;
+      applyMotionClass();
+      window.dispatchEvent(new Event('motionchange'));
+      if (currentIndex >= 0) mountScene(currentIndex);
+    };
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', handleMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(handleMotionChange);
     renderSlides();
     initOverlays();
     initNavigation();
@@ -3733,6 +3769,9 @@
     updateFullscreenButton();
     const start = initialIndex();
     goToSlide(start, { direction: 'none', force: true });
+    if (prefersReduced() && motionOverride === null) {
+      showToast('کاهش حرکت روشن است؛ از دکمه‌ی «؟» انیمیشن‌ها را روشن کن.', 5200);
+    }
     window.setTimeout(fitStage, 60);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => fitStage()).catch(() => {});
