@@ -3127,6 +3127,9 @@
   let timerRunning = false;
   let timerEndAt = 0;
   let timerInterval = 0;
+  let lastTimerTickAt = 0;
+  let slideElapsed = 0;
+  let slideWarned = false;
   const STORAGE_KEY = 'ai-trading-presentation-slide';
 
   function faDigits(value) {
@@ -3224,6 +3227,7 @@
     }
 
     currentIndex = target;
+    resetSlideTimer();
     mountScene(target);
     updateChrome();
     if (options.updateHash !== false) {
@@ -3339,6 +3343,36 @@
   }
 
   /* ---------- Presenter mode ---------- */
+  function updateSlideTimerUI() {
+    if (currentIndex < 0) return;
+    const card = $('#presenter-slide-timer');
+    const elapsedEl = $('#presenter-slide-elapsed');
+    const fill = $('#presenter-slide-fill');
+    const status = $('#presenter-slide-status');
+    if (!card) return;
+    const slide = SLIDES[currentIndex];
+    if (!slide) return;
+    const suggested = Math.max(1, slide.time);
+    const over = slideElapsed > suggested;
+    if (elapsedEl) elapsedEl.textContent = formatClock(slideElapsed);
+    if (fill) fill.style.setProperty('--p', String(clamp(slideElapsed / suggested, 0, 1)));
+    card.classList.toggle('is-over', over);
+    if (status) {
+      if (over) status.textContent = 'از زمان پیشنهادی گذشته';
+      else if (presenterOpen && timerRunning) status.textContent = 'در حال شمارش';
+      else status.textContent = 'متوقف';
+    }
+    if (over && presenterOpen && !slideWarned) {
+      slideWarned = true;
+      showToast('زمان پیشنهادی این اسلاید تمام شد.', 2800);
+    }
+  }
+  function resetSlideTimer() {
+    slideElapsed = 0;
+    slideWarned = false;
+    lastTimerTickAt = timerRunning ? Date.now() : 0;
+    updateSlideTimerUI();
+  }
   function updateTimerUI() {
     const clock = $('#presenter-clock');
     const fill = $('#presenter-progress-fill');
@@ -3347,10 +3381,15 @@
       clock.classList.toggle('is-over', timerRemaining <= 0);
     }
     if (fill) fill.style.setProperty('--p', String(clamp((TIMER_TOTAL - timerRemaining) / TIMER_TOTAL, 0, 1)));
+    updateSlideTimerUI();
   }
   function tickTimer() {
     if (!timerRunning) return;
-    timerRemaining = Math.max(0, (timerEndAt - Date.now()) / 1000);
+    const now = Date.now();
+    const delta = Math.max(0, (now - lastTimerTickAt) / 1000);
+    lastTimerTickAt = now;
+    timerRemaining = Math.max(0, (timerEndAt - now) / 1000);
+    if (presenterOpen) slideElapsed += delta;
     if (timerRemaining <= 0) {
       timerRunning = false;
       timerRemaining = 0;
@@ -3365,6 +3404,7 @@
     if (timerRunning) return;
     if (timerRemaining <= 0) timerRemaining = TIMER_TOTAL;
     timerRunning = true;
+    lastTimerTickAt = Date.now();
     timerEndAt = Date.now() + timerRemaining * 1000;
     window.clearInterval(timerInterval);
     timerInterval = window.setInterval(tickTimer, 250);
@@ -3374,6 +3414,7 @@
   }
   function pauseTimer() {
     if (!timerRunning) return;
+    tickTimer();
     timerRemaining = Math.max(0, (timerEndAt - Date.now()) / 1000);
     timerRunning = false;
     window.clearInterval(timerInterval);
@@ -3385,6 +3426,9 @@
   function resetTimer() {
     timerRunning = false;
     timerRemaining = TIMER_TOTAL;
+    lastTimerTickAt = 0;
+    slideElapsed = 0;
+    slideWarned = false;
     window.clearInterval(timerInterval);
     timerInterval = 0;
     const toggleBtn = $('#timer-toggle');
@@ -3450,14 +3494,14 @@
       <div id="overlay-host"></div>
       <aside class="presenter-panel" id="presenter-panel" aria-label="حالت ارائه‌دهنده" aria-hidden="true">
         <div class="presenter-top">
-          <div><h2>حالت ارائه‌دهنده</h2><p>یادداشت، تایمر ۲۰ دقیقه‌ای و اسلاید بعدی • مجموع پیشنهادی ${formatClock(suggestedTotal())}</p></div>
+          <div><h2>حالت ارائه‌دهنده</h2><p>یادداشت، تایمر کلی و زمان‌سنج هر اسلاید • مجموع پیشنهادی ${formatClock(suggestedTotal())}</p></div>
           <button class="overlay-close" id="presenter-close" type="button" aria-label="بستن حالت ارائه‌دهنده">×</button>
         </div>
         <div class="presenter-timer">
           <div class="presenter-timer__clock" id="presenter-clock" dir="ltr">${formatClock(TIMER_TOTAL)}</div>
           <div class="presenter-timer__meta">
-            <span>زمان پیشنهادی این اسلاید</span>
-            <strong id="presenter-suggested" dir="ltr">—</strong>
+            <span>تایمر کلی ارائه</span>
+            <strong dir="ltr">از ${formatClock(TIMER_TOTAL)}</strong>
             <div class="timer-actions">
               <button class="timer-btn" id="timer-toggle" type="button">شروع</button>
               <button class="timer-btn" id="timer-reset" type="button">بازنشانی</button>
@@ -3465,6 +3509,19 @@
           </div>
         </div>
         <div class="presenter-progress" aria-hidden="true"><i id="presenter-progress-fill"></i></div>
+        <div class="presenter-slide-timer" id="presenter-slide-timer" role="group" aria-label="زمان‌سنج این اسلاید">
+          <div class="presenter-slide-timer__row">
+            <div class="presenter-slide-timer__copy">
+              <span class="presenter-slide-timer__label">زمان این اسلاید</span>
+              <span class="presenter-slide-timer__status" id="presenter-slide-status" aria-live="polite">در حال شمارش</span>
+            </div>
+            <div class="presenter-slide-timer__values">
+              <strong id="presenter-slide-elapsed" dir="ltr">۰۰:۰۰</strong>
+              <span>از <span id="presenter-suggested" dir="ltr">—</span></span>
+            </div>
+          </div>
+          <div class="presenter-slide-timer__bar" aria-hidden="true"><i id="presenter-slide-fill"></i></div>
+        </div>
         <div class="presenter-note"><h3>یادداشت سخنران</h3><p id="presenter-notes"></p></div>
         <button class="presenter-next" id="presenter-next" type="button">
           <span class="presenter-next__thumb" id="presenter-next-thumb" aria-hidden="true"></span>
