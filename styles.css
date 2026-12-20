@@ -1164,7 +1164,7 @@ html.motion-off .usecase-card { transition: none !important; }
   .slide--compare .compare-table { gap: 7px; }
   .slide--compare .compare-row { padding: 9px 10px; gap: 6px 10px; border-radius: 14px; }
   .slide--compare .compare-row > div { font-size: 13px; line-height: 1.4; }
-  .slide--compare .compare-row > div::before { font-size: 10px; margin-bottom: 1px; }
+  .slide--compare .compare-row > div::before { content: attr(data-label) ":"; display: inline; font-size: 10px; margin: 0; margin-inline-end: 4px; }
   .slide--compare .compare-tool strong { font-size: 18px; }
   .slide--compare .compare-tool span { font-size: 12px; }
   .slide--compare .demo-footnote { margin-top: 8px !important; font-size: 11px; line-height: 1.5; }
