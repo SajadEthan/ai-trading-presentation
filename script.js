@@ -208,7 +208,7 @@
     {
       slide: 6, slug: 'trade-ideas', name: 'Trade Ideas', accent: '#00D68F',
       category: 'اسکنر و ایده‌یابی', filter: 'scanner', filterLabel: 'اسکنر',
-      focus: 'اسکن زنده و ایده‌یابی سهام آمریکا',
+      focus: 'اسکن زنده و ایده‌یابی سهام آمریکا', tableFocus: 'اسکن زنده سهام',
       skill: 'بدون کد', automation: 4,
       execution: 'Brokerage Plus', fitShort: 'روزتریدرها',
       bars: [
@@ -235,7 +235,7 @@
     {
       slide: 7, slug: 'trendspider', name: 'TrendSpider', accent: '#398BFF',
       category: 'تحلیل تکنیکال خودکار', filter: 'technical', filterLabel: 'تحلیل تکنیکال',
-      focus: 'نمودار تکنیکال خودکار و دستیار مکالمه‌ای',
+      focus: 'نمودار تکنیکال خودکار و دستیار مکالمه‌ای', tableFocus: 'تحلیل تکنیکال خودکار',
       skill: 'بدون کد', automation: 4,
       execution: 'بررسی شود', fitShort: 'تحلیلگران تکنیکال',
       bars: [
@@ -262,7 +262,7 @@
     {
       slide: 8, slug: 'tickeron', name: 'Tickeron', accent: '#8A8CFF',
       category: 'تشخیص الگو و سیگنال', filter: 'signal', filterLabel: 'سیگنال',
-      focus: 'تشخیص الگو و سیگنال‌های یادگیری ماشین',
+      focus: 'تشخیص الگو و سیگنال‌های یادگیری ماشین', tableFocus: 'تشخیص الگو و سیگنال',
       skill: 'بدون کد', automation: 3,
       execution: 'بررسی شود', fitShort: 'سیگنال‌محورها',
       bars: [
@@ -289,7 +289,7 @@
     {
       slide: 9, slug: 'kavout', name: 'Kavout', accent: '#FFC857',
       category: 'رتبه‌بندی کمّی', filter: 'signal', filterLabel: 'سیگنال',
-      focus: 'رتبه‌بندی کمّی و پژوهش با ایجنت‌های AI',
+      focus: 'رتبه‌بندی کمّی و پژوهش با ایجنت‌های AI', tableFocus: 'رتبه‌بندی کمّی',
       skill: 'بدون کد / ایجنت', automation: 3,
       execution: 'بررسی شود', fitShort: 'سرمایه‌گذاران پژوهشی',
       bars: [
@@ -316,7 +316,7 @@
     {
       slide: 10, slug: 'capitalise-ai', name: 'Capitalise.ai', accent: '#2DD4BF',
       category: 'استراتژی بدون کد', filter: 'nocode', filterLabel: 'بدون کد',
-      focus: 'ساخت استراتژی با زبان طبیعی',
+      focus: 'ساخت استراتژی با زبان طبیعی', tableFocus: 'استراتژی بدون کد',
       skill: 'بدون کد', automation: 4,
       execution: 'بررسی شود', fitShort: 'بدون‌کدها',
       bars: [
@@ -343,7 +343,7 @@
     {
       slide: 11, slug: 'quantconnect', name: 'QuantConnect', accent: '#5A7DFF',
       category: 'الگوریتم‌نویسی و بک‌تست', filter: 'code', filterLabel: 'کدنویسی',
-      focus: 'پژوهش، بک‌تست و اجرای الگوریتم',
+      focus: 'پژوهش، بک‌تست و اجرای الگوریتم', tableFocus: 'کدنویسی و بک‌تست',
       skill: 'کدنویسی', automation: 5,
       execution: 'اجرا و اتصال', fitShort: 'کوانت‌ها و کدنویس‌ها',
       bars: [
@@ -1087,7 +1087,7 @@
     const rows = TOOLS.map((tool) => `
       <div class="compare-row" role="link" tabindex="0" data-goto="${tool.slide}" data-compare-cat="${tool.filter}" data-automation="${tool.automation}" aria-label="${tool.name}؛ ${tool.focus}">
         <div class="compare-tool"><strong>${tool.name}</strong><span>${tool.category}</span></div>
-        <div data-label="تمرکز">${tool.focus}</div>
+        <div data-label="تمرکز">${tool.tableFocus}</div>
         <div data-label="مهارت">${tool.skill}</div>
         <div data-label="خودکارسازی">${dotsMarkup(tool.automation)}</div>
         <div class="compare-exec" data-label="اجرای سفارش">${tool.execution}</div>
