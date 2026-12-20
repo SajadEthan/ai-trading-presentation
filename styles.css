@@ -1101,3 +1101,71 @@ html.motion-off .will-reveal,
 html.motion-off .timeline-item,
 html.motion-off .closing-title .word { opacity: 1 !important; transform: none !important; transition-duration: .2s !important; transition-delay: 0ms !important; }
 html.motion-off .usecase-card { transition: none !important; }
+
+
+
+/* ---------- Performance, mobile ergonomics & slide-12 compactness ---------- */
+.slide:not(.is-active) *,
+.slide:not(.is-active) *::before,
+.slide:not(.is-active) *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 767px), (hover: none) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .ambient {
+    background: linear-gradient(180deg, #071120 0%, #050a14 48%, #02050a 100%);
+  }
+  .ambient-glow { display: none; }
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .topbar { padding: 0 8px; padding-top: env(safe-area-inset-top); gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-copy strong { font-size: 9px; letter-spacing: .08em; }
+  .progress-wrap { min-width: 24px; }
+  .progress-seg { height: 44px; }
+  .progress-seg::before { inset: 19px 0; }
+  .top-actions { gap: 4px; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 13px; }
+  button, a { min-height: 44px; }
+  .dock-btn { min-height: 44px; padding: 7px 12px; }
+  .btn--small { min-height: 44px; }
+  .demo-btn, .filter-chip { min-height: 44px; padding: 6px 11px; }
+  .timer-btn { min-height: 44px; padding: 7px 12px; }
+  .code-tab { min-height: 44px; padding: 9px 12px; }
+  .overlay-close { min-width: 44px; height: 44px; }
+  .orbit-legend-item { min-height: 44px; }
+  .source-card { min-height: 44px; }
+  .compare-row[role="link"] { min-height: 44px; }
+  input[type="range"].range {
+    height: 44px;
+    border-radius: 0;
+    background: linear-gradient(90deg, var(--green) 0 var(--pct), rgba(255, 255, 255, .1) var(--pct) 100%) center / 100% 8px no-repeat;
+  }
+  .cover-visual { order: -1; }
+
+  .slide--compare .slide__content { padding-top: 16px; }
+  .slide--compare .slide-head { margin-bottom: 8px; }
+  .slide--compare .title { font-size: 32px; line-height: 1.2; }
+  .slide--compare .lead--tight { font-size: 15px; line-height: 1.55; margin-top: 7px; }
+  .slide--compare .compare-toolbar { margin-top: 9px; gap: 6px; flex-wrap: nowrap; align-items: center; }
+  .slide--compare .compare-filters {
+    flex: 1; width: auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; padding-bottom: 1px; scrollbar-width: none;
+  }
+  .slide--compare .compare-filters::-webkit-scrollbar { display: none; }
+  .slide--compare .compare-filters .filter-chip { flex: 0 0 auto; font-size: 12px; padding: 4px 9px; }
+  .slide--compare .sort-btn { flex: 0 0 auto; font-size: 12px; padding: 4px 8px; gap: 4px; }
+  .slide--compare .compare-wrap { margin-top: 9px; }
+  .slide--compare .compare-table { gap: 7px; }
+  .slide--compare .compare-row { padding: 9px 10px; gap: 6px 10px; border-radius: 14px; }
+  .slide--compare .compare-row > div { font-size: 13px; line-height: 1.4; }
+  .slide--compare .compare-row > div::before { font-size: 10px; margin-bottom: 1px; }
+  .slide--compare .compare-tool strong { font-size: 18px; }
+  .slide--compare .compare-tool span { font-size: 12px; }
+  .slide--compare .demo-footnote { margin-top: 8px !important; font-size: 11px; line-height: 1.5; }
+}

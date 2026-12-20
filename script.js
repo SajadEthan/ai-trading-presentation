@@ -135,6 +135,46 @@
     if (motionOverride === 'off') return true;
     return motionQuery.matches;
   }
+  const REVEAL_DURATION = 1200;
+  function createReveal() {
+    let value = 0;
+    let startedAt = 0;
+    let active = false;
+    let done = false;
+    return {
+      get value() { return value; },
+      get active() { return active; },
+      reset() {
+        value = prefersReduced() ? 1 : 0;
+        startedAt = 0;
+        active = !prefersReduced();
+        done = prefersReduced();
+      },
+      finish() {
+        value = 1;
+        startedAt = 0;
+        active = false;
+        done = true;
+      },
+      tick(timestamp) {
+        if (!active || done) return value;
+        if (!startedAt) startedAt = timestamp;
+        const t = clamp((timestamp - startedAt) / REVEAL_DURATION, 0, 1);
+        value = 1 - Math.pow(1 - t, 3);
+        if (t >= 1) {
+          value = 1;
+          active = false;
+          done = true;
+        }
+        return value;
+      }
+    };
+  }
+  function releaseCanvas(canvas) {
+    if (!canvas) return;
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 
   function observeResize(elements, callback) {
     if (typeof window.ResizeObserver === 'function') {
@@ -320,92 +360,92 @@
     {
       id: 1, slug: 'cover', kicker: 'ارائه‌ی تعاملی / AI × MARKETS', title: 'هوش مصنوعی در ترید',
       titleHtml: 'هوش مصنوعی<br><em>در ترید</em>', navTitle: 'هوش مصنوعی در ترید', accent: '#00D68F',
-      image: 'assets/images/01-cover.svg', time: 95, body: null,
-      notes: 'به ارائه خوش آمدید. موضوع ما هوش مصنوعی در ترید است؛ نه به‌عنوان جادو، بلکه به‌عنوان لایه‌ی هوشمندی که سرعت و دید می‌دهد. تصاویر و نمودارها مفهومی‌اند و داده‌ی زنده نیستند. در پایان باید بتوانید ابزارها را از هم تشخیص دهید، ببینید هر کدام چه کاری انجام می‌دهند و محدودیت‌هایشان چیست. مثال ساده: یک اسکنر می‌تواند هزار سهم را زیر و رو کند تا شما روی پنج مورد تمرکز کنید؛ ولی تصمیم نهایی همچنان مال شماست. خیلی خوب، از پایه شروع می‌کنیم.'
+      image: 'assets/images/01-cover.svg', time: 85, body: null,
+      notes: 'به ارائه خوش آمدید. موضوع ما هوش مصنوعی در ترید است؛ نه به‌عنوان جادو، بلکه به‌عنوان لایه‌ی هوشمندی که سرعت و دید می‌دهد. در این ارائه با هم از پایه شروع می‌کنیم، ابزارها را می‌شناسیم و مرزهای اعتماد را روشن می‌کنیم. تصاویر و نمودارهایی که می‌بینید مفهومی‌اند و داده‌ی زنده نیستند؛ پس عددها را نمونه فرضی بخوانید. در پایان باید بتوانید شش ابزار را از هم تشخیص دهید، ببینید هر کدام چه کاری انجام می‌دهند و چه محدودیتی دارند. مثال ساده: یک اسکنر می‌تواند هزار سهم را زیر و رو کند تا شما روی پنج مورد تمرکز کنید؛ ولی تصمیم نهایی همچنان مال شماست. پس هدف این نیست که نام ابزارها را حفظ کنید؛ هدف این است که بفهمید کدام ابزار به کدام سؤال شما جواب می‌دهد. اگر جایی از ارائه سؤال داشتید، همان‌جا بپرسید. خیلی خوب، از پایه شروع می‌کنیم و اول می‌بینیم ترید اصلاً چیست.'
     },
     {
       id: 2, slug: 'trading-basics', kicker: '۰۱ / پایه‌ها', title: 'ترید چیست؟',
       titleHtml: 'ترید <em>چیست؟</em>', navTitle: 'ترید چیست؟', accent: '#398BFF',
-      image: 'assets/images/02-trading-basics.svg', time: 75, body: null,
-      notes: 'ترید یعنی خرید و فروش یک دارایی با هدف استفاده از تغییر قیمت. سود و ضرر هر دو بخشی از بازی‌اند؛ هیچ معامله‌ای قطعی نیست. اینجا یک کندل داریم: چهار عدد باز شدن، بیشترین، کمترین و بسته شدن قیمت که داستان یک بازه را می‌گویند. روی نمودار حرکت کنید تا ببینید. حالا فرض کنید صد دلار سرمایه دارید و قیمت ده درصد بالا یا پایین می‌رود؛ سود و زیان را ببینید. نکته‌ی مهم این است که AI معمولاً «احتمال» می‌دهد، نه «قطعیت». حالا برویم ببینیم چنین احتمالی چطور ساخته می‌شود.'
+      image: 'assets/images/02-trading-basics.svg', time: 85, body: null,
+      notes: 'ترید یعنی خرید و فروش یک دارایی با هدف استفاده از تغییر قیمت. سود و ضرر هر دو بخشی از بازی‌اند؛ هیچ معامله‌ای قطعی نیست و حتی بهترین تحلیل هم می‌تواند اشتباه کند. اینجا یک کندل داریم: چهار عدد باز شدن، بیشترین، کمترین و بسته شدن قیمت که داستان یک بازه را می‌گویند. روی نمودار حرکت کنید تا ببینید و بعد فرض کنید صد دلار سرمایه دارید و قیمت ده درصد بالا یا پایین می‌رود؛ سود و زیان را همان لحظه ببینید. نکته‌ی مهم این است که هوش مصنوعی معمولاً «احتمال» می‌دهد، نه «قطعیت»؛ پس خروجی را باید کنار سناریوی بد هم خواند. مثال ساده: اگر بگوییم احتمال باران هفتاد درصد است، هنوز ممکن است باران نبارد. پس قبل از هر تصمیم، سناریوی بد را هم در نظر بگیرید و روی یک عدد تنها حساب نکنید. حالا برویم ببینیم چنین احتمالی چطور ساخته می‌شود و شبکه‌ی عصبی چه نقشی دارد.'
     },
     {
       id: 3, slug: 'neural-network', kicker: '۰۲ / زیر پوست AI', title: 'شبکه‌ی عصبی چطور کار می‌کند؟',
       titleHtml: 'شبکه‌ی عصبی<br><em>چطور کار می‌کند؟</em>', navTitle: 'شبکه‌ی عصبی', accent: '#00D68F',
-      image: 'assets/images/03-neural-network.svg', time: 110, body: null,
-      notes: 'شبکه‌ی عصبی را مثل یک کارگاه تصور کنید: اول داده وارد می‌شود، بعد نشانه‌هایی مثل روند و نوسان بیرون کشیده می‌شوند، بعد لایه‌ها این نشانه‌ها را ترکیب می‌کنند و در آخر یک احتمال یا امتیاز می‌گیریم. هیچ جادویی در کار نیست؛ کیفیت داده و آموزش مدل تعیین می‌کند خروجی چقدر قابل اعتماد باشد. مثال ساده: پیش‌بینی باران با درصد احتمال معنا دارد، نه با قطعیت. اینجا با دکمه‌ها یا پخش خودکار مرحله‌ها را ببینید؛ در پایان نمودار تحلیل‌شده‌ی نمونه ظاهر می‌شود. یادتان باشد همه‌ی ابزارها معامله اجرا نمی‌کنند؛ بعضی فقط تحلیل یا سیگنال می‌دهند.'
+      image: 'assets/images/03-neural-network.svg', time: 80, body: null,
+      notes: 'شبکه‌ی عصبی را مثل یک کارگاه تصور کنید: اول داده وارد می‌شود، بعد نشانه‌هایی مثل روند و نوسان بیرون کشیده می‌شوند، بعد لایه‌ها این نشانه‌ها را ترکیب می‌کنند و در آخر یک احتمال یا امتیاز می‌گیریم. هیچ جادویی در کار نیست؛ کیفیت داده و آموزش مدل تعیین می‌کند خروجی چقدر قابل اعتماد باشد. مهم‌تر از پیچیدگی مدل، کیفیت داده و آزمایش خارج از نمونه است. مثال ساده: پیش‌بینی باران با درصد احتمال معنا دارد، نه با قطعیت. اینجا با دکمه‌ها یا پخش خودکار مرحله‌ها را ببینید؛ در پایان نمودار تحلیل‌شده‌ی نمونه ظاهر می‌شود. یادتان باشد همه‌ی ابزارها معامله اجرا نمی‌کنند؛ بعضی فقط تحلیل یا سیگنال می‌دهند و تصمیم نهایی با انسان است. پس اگر مدلی گفت «صعودی»، باید بپرسید بر اساس چه داده‌ای، در چه بازه‌ای و با چه احتمالی. حالا که مکانیزم را دیدیم، برویم سراغ چهار کاربرد اصلی که در عمل بیشتر به کار می‌آیند.'
     },
     {
       id: 4, slug: 'use-cases', kicker: '۰۳ / کاربردها', title: 'چهار کاربرد اصلی',
       titleHtml: 'چهار کاربرد <em>اصلی</em>', navTitle: 'چهار کاربرد اصلی', accent: '#398BFF',
-      image: 'assets/images/04-use-cases.svg', time: 75, body: null,
-      notes: 'حالا که مکانیزم را دیدیم، چهار کاربرد اصلی را مرور کنیم. اول تحلیل و الگویابی که کمک می‌کند نمودار و روند را سریع‌تر بخوانیم. دوم اسکن و فیلتر که از میان انبوه نمادها موارد مرتبط را جدا می‌کند. سوم سیگنال و رتبه‌بندی که ایده‌ها را با امتیاز یا احتمال اولویت‌بندی می‌کند. چهارم مدیریت ریسک و حد ضرر که جلوی تصمیم‌های هیجانی را می‌گیرد. کارت‌ها را لمس کنید یا ماوس را ببرید تا عمقشان را ببینید. مثال: اسکنر مثل جست‌وجوی پیشرفته است؛ نتیجه را سریع‌تر پیدا می‌کنید، ولی هنوز باید خودتان بررسی کنید. حالا سراغ ابزارهای واقعی می‌رویم.'
+      image: 'assets/images/04-use-cases.svg', time: 70, body: null,
+      notes: 'حالا که مکانیزم را دیدیم، چهار کاربرد اصلی را مرور کنیم. اول تحلیل و الگویابی که کمک می‌کند نمودار و روند را سریع‌تر بخوانیم و نشانه‌های مهم را ببینیم. دوم اسکن و فیلتر که از میان انبوه نمادها موارد مرتبط با شرایط ما را جدا می‌کند. سوم سیگنال و رتبه‌بندی که ایده‌ها را با امتیاز یا احتمال اولویت‌بندی می‌کند تا وقتتان را روی همه‌چیز نگذارید. چهارم مدیریت ریسک و حد ضرر که جلوی تصمیم‌های هیجانی را می‌گیرد و مشخص می‌کند اگر اشتباه کردیم کجا خارج شویم. کارت‌ها را لمس کنید یا ماوس را ببرید تا عمقشان را ببینید. مثال: اسکنر مثل جست‌وجوی پیشرفته است؛ نتیجه را سریع‌تر پیدا می‌کنید، ولی هنوز باید خودتان بررسی کنید. هدف، سریع‌تر دیدن است، نه حذف فکر کردن. پس این چهار کاربرد جای هم را نمی‌گیرند؛ کنار هم یک جریان کار می‌سازند. حالا سراغ ابزارهای واقعی می‌رویم و می‌بینیم هر کدام کدام بخش را پوشش می‌دهند.'
     },
     {
       id: 5, slug: 'ecosystem', kicker: '۰۴ / نقشه‌ی ابزارها', title: 'اکوسیستم ابزارها',
       titleHtml: 'یک نقشه،<br><em>شش ابزار</em>', navTitle: 'اکوسیستم ابزارها', accent: '#00D68F',
       image: 'assets/images/05-ecosystem.svg', time: 60, body: null,
-      notes: 'این نقشه‌ی ابزارهاست؛ شش انتخاب رایج را در شش دسته‌ی متفاوت چیده‌ایم. روی هر گره کلیک کنید تا مستقیم به اسلاید همان ابزار برویم. رنگ‌ها دسته‌ها را نشان می‌دهند و ترتیبشان رتبه‌بندی نیست؛ فقط برای مقایسه است. ممکن است ابزارهای دیگری هم بشناسید؛ مهم این است که بدانید هر کدام اول کدام درد را حل می‌کند. مثال: اگر کارتان اسکن لحظه‌ای سهام است، جای شما با تحلیل خودکار نمودار فرق دارد. وقتی روی گره می‌روید، اسم انگلیسی، چهار نوار کیفی، نقاط قوت و محدودیت‌ها و یک دموی مفهومی را می‌بینید. اطلاعات را قبل از استفاده در سایت رسمی بررسی کنید. برویم سراغ اولین ابزار.'
+      notes: 'این نقشه‌ی ابزارهاست؛ شش انتخاب رایج را در شش دسته‌ی متفاوت چیده‌ایم. روی هر گره کلیک کنید تا مستقیم به اسلاید همان ابزار برویم. رنگ‌ها دسته‌ها را نشان می‌دهند و ترتیبشان رتبه‌بندی نیست؛ فقط برای مقایسه است. ممکن است ابزارهای دیگری هم بشناسید؛ مهم این است که بدانید هر کدام اول کدام درد را حل می‌کند. مثال: اگر کارتان اسکن لحظه‌ای سهام است، جای شما با تحلیل خودکار نمودار فرق دارد. وقتی روی گره می‌روید، اسم انگلیسی، چهار نوار کیفی، نقاط قوت و محدودیت‌ها و یک دموی مفهومی را می‌بینید. توجه کنید نوارهای کیفی ارزیابی این ارائه بر اساس اطلاعات عمومی‌اند، نه امتیاز رسمی شرکت. اطلاعات را قبل از استفاده در سایت رسمی بررسی کنید. قبل از انتخاب، سه سؤال بپرسید: چه داده‌ای می‌خواهم، چقدر وقت دارم و چقدر می‌خواهم خودم تصمیم بگیرم و خروجی‌اش را با نیاز خودم بسنجم. برویم سراغ اولین ابزار.'
     },
     {
       id: 6, slug: 'trade-ideas', kicker: '۰۵ / ابزار ۰۱', title: 'Trade Ideas',
       titleHtml: 'Trade Ideas', navTitle: 'Trade Ideas', accent: '#00D68F',
-      image: 'assets/images/06-trade-ideas.svg', time: 70, body: null,
-      notes: 'اول Trade Ideas؛ یک اسکنر زنده برای بازار سهام آمریکا که هشدارها را همان لحظه که شرط شما برقرار می‌شود نشان می‌دهد. در صفحه‌ی رسمی آن، Holly AI سیگنال‌هایی با ورود و حد ضرر ارائه می‌دهد و ابزارهایی مثل OddsMaker و Brokerage Plus دیده می‌شود. دموی اینجا فقط پنج ردیف نمونه است تا منطق فیلتر را ببینید؛ داده‌ها واقعی نیستند. مزیت اصلی، سرعت پیدا کردن فرصت است، نه تضمین سود. محدودیت هم این است که خروجی زیاد می‌تواند شما را هیجانی کند و بعضی امکانات به پلن وابسته است. مثال: جای اینکه ده‌ها نمودار را دستی بگردید، فهرست کوتاه می‌گیرید و بعد خودتان بررسی می‌کنید. حالا برویم سراغ ابزاری که روی نمودار تمرکز دارد.'
+      image: 'assets/images/06-trade-ideas.svg', time: 65, body: null,
+      notes: 'اول Trade Ideas؛ یک اسکنر زنده برای بازار سهام آمریکا که هشدارها را همان لحظه که شرط شما برقرار می‌شود نشان می‌دهد. در صفحه‌ی رسمی آن، Holly AI سیگنال‌هایی با ورود و حد ضرر ارائه می‌دهد و ابزارهایی مثل OddsMaker و Brokerage Plus دیده می‌شود. دموی اینجا فقط پنج ردیف نمونه است تا منطق فیلتر را ببینید؛ داده‌ها واقعی نیستند. مزیت اصلی، سرعت پیدا کردن فرصت است، نه تضمین سود. محدودیت هم این است که خروجی زیاد می‌تواند شما را هیجانی کند و بعضی امکانات به پلن وابسته است. مثال: جای اینکه ده‌ها نمودار را دستی بگردید، فهرست کوتاه می‌گیرید و بعد خودتان بررسی می‌کنید. یادتان باشد اسکنر فقط می‌گوید «این نماد الان شرایط تو را دارد»؛ نمی‌گوید «بخر». اگر روزتریدر هستید و سرعت اسکن برایتان مهم است، این دسته را جدی بگیرید. حالا برویم سراغ ابزاری که روی نمودار تمرکز دارد و خطوط را خودکار رسم می‌کند.'
     },
     {
       id: 7, slug: 'trendspider', kicker: '۰۶ / ابزار ۰۲', title: 'TrendSpider',
       titleHtml: 'TrendSpider', navTitle: 'TrendSpider', accent: '#398BFF',
-      image: 'assets/images/07-trendspider.svg', time: 70, body: null,
-      notes: 'TrendSpider روی تحلیل تکنیکال خودکار و ابزارهای نموداری تمرکز دارد. در دمو، دکمه‌ها را بزنید تا خط روند و سطوح حمایت و مقاومت روی کندل‌های نمونه رسم شوند. این ابزارها برای کاهش کار تکراری خوب‌اند، ولی جای درک ساختار بازار را نمی‌گیرند. دستیار مکالمه‌ای Sidekick هم از مسیر جست‌وجوی رسمی تأیید شد، هرچند سایت اصلی در روز بازبینی در دسترس نبود. پس قیمت و پلن‌ها را حتماً در سایت رسمی بررسی کنید. مثال: خط روند خودکار مثل خط‌کش هوشمند است؛ سرعت می‌دهد، ولی باید بفهمید چرا آن خط رسم شده. اگر با نمودار تکنیکال کار می‌کنید، این دسته را جدی بگیرید. برویم سراغ تشخیص الگو.'
+      image: 'assets/images/07-trendspider.svg', time: 65, body: null,
+      notes: 'TrendSpider روی تحلیل تکنیکال خودکار و ابزارهای نموداری تمرکز دارد. در دمو، دکمه‌ها را بزنید تا خط روند و سطوح حمایت و مقاومت روی کندل‌های نمونه رسم شوند؛ چند ثانیه صبر کنید تا کندل‌ها از اول کشیده شوند. این ابزارها برای کاهش کار تکراری خوب‌اند، ولی جای درک ساختار بازار را نمی‌گیرند. دستیار مکالمه‌ای Sidekick هم از مسیر جست‌وجوی رسمی تأیید شد، هرچند سایت اصلی در روز بازبینی در دسترس نبود؛ پس قیمت و پلن‌ها را حتماً در سایت رسمی بررسی کنید. مثال: خط روند خودکار مثل خط‌کش هوشمند است؛ سرعت می‌دهد، ولی باید بفهمید چرا آن خط رسم شده. هیچ خط خودکاری به‌تنهایی سیگنال خرید نیست؛ تأیید روی چند تایم‌فریم و مدیریت ریسک را فراموش نکنید. اگر با نمودار تکنیکال کار می‌کنید، این دسته را جدی بگیرید. حالا برویم سراغ تشخیص الگو و سیگنال و ببینیم مدل چه می‌گوید. قبل از اعتماد، خروجی را با نمودار خودتان بسنجید.'
     },
     {
       id: 8, slug: 'tickeron', kicker: '۰۷ / ابزار ۰۳', title: 'Tickeron',
       titleHtml: 'Tickeron', navTitle: 'Tickeron', accent: '#8A8CFF',
-      image: 'assets/images/08-tickeron.svg', time: 70, body: null,
-      notes: 'Tickeron روی تشخیص الگو، پیش‌بینی روند و ربات‌های هوش مصنوعی برای سهام و ETFهای آمریکا تمرکز دارد. در دموی مفهومی، یک الگوی قیمتی و مقایسه‌ی آن با سیگنال AI را می‌بینید؛ اعداد نمونه‌اند و واقعی نیستند. نکته‌ی خوب این است که سایت رسمی، موتور جست‌وجوی الگو با بک‌تست و همچنین ربات‌های AI را معرفی می‌کند. اما «اعتماد» مدل به معنای سود قطعی نیست و عملکرد گذشته هم تضمین آینده نیست. مثال: تشخیص الگوی سر و شانه می‌تواند هشدار باشد، نه دستور فروش. اگر به سیگنال‌های آماده و آموزش علاقه دارید، Tickeron را بررسی کنید. برویم سراغ رتبه‌بندی کمّی.'
+      image: 'assets/images/08-tickeron.svg', time: 65, body: null,
+      notes: 'Tickeron روی تشخیص الگو، پیش‌بینی روند و ربات‌های هوش مصنوعی برای سهام و ETFهای آمریکا تمرکز دارد. در دموی مفهومی، یک الگوی قیمتی و مقایسه‌ی آن با سیگنال AI را می‌بینید؛ اعداد نمونه‌اند و واقعی نیستند. نکته‌ی خوب این است که سایت رسمی، موتور جست‌وجوی الگو با بک‌تست و همچنین ربات‌های AI را معرفی می‌کند. اما «اعتماد» مدل به معنای سود قطعی نیست و عملکرد گذشته هم تضمین آینده نیست. مثال: تشخیص الگوی سر و شانه می‌تواند هشدار باشد، نه دستور فروش. الگوها در بازارهای مختلف یکسان عمل نمی‌کنند و نیاز به تأیید دارند. اگر به سیگنال‌های آماده و آموزش علاقه دارید، Tickeron را بررسی کنید، ولی قبل از هر تصمیم، کیفیت داده و شرایط بازار را خودتان بسنجید. حالا برویم سراغ رتبه‌بندی کمّی و امتیازدهی سهام و ببینیم امتیاز چه می‌گوید و چه نمی‌گوید. این بخش برای انتخاب آگاهانه‌تر است، نه جای تصمیم.'
     },
     {
       id: 9, slug: 'kavout', kicker: '۰۸ / ابزار ۰۴', title: 'Kavout',
       titleHtml: 'Kavout', navTitle: 'Kavout', accent: '#FFC857',
-      image: 'assets/images/09-kavout.svg', time: 70, body: null,
-      notes: 'Kavout روی رتبه‌بندی کمّی و پژوهش با ایجنت‌های AI تمرکز دارد. در دمو، فهرست امتیازها را می‌بینید و با دکمه‌ی رتبه‌بندی مجدد، ترتیبشان عوض می‌شود؛ این داده‌ها نمونه‌ی فرضی‌اند. صفحه‌ی رسمی آن از AI Stock Picker، سیگنال‌های هوشمند و InvestGPT حرف می‌زند. مزیتش این است که چند ابزار پژوهش را یک‌جا می‌بینید، ولی امتیاز بالا به معنای سود قطعی نیست. مثال: نمره‌ی بالای یک سهم مثل نمره‌ی خوب یک دانش‌آموز است؛ نشانه‌ی تلاش است، نه تضمین نتیجه. مناسب کسانی است که وقت پژوهش کمّی دارند و می‌خواهند تصمیمشان را مستندتر کنند. حالا برویم سراغ ساخت استراتژی بدون کد.'
+      image: 'assets/images/09-kavout.svg', time: 65, body: null,
+      notes: 'Kavout روی رتبه‌بندی کمّی و پژوهش با ایجنت‌های AI تمرکز دارد. در دمو، فهرست امتیازها را می‌بینید و با دکمه‌ی رتبه‌بندی مجدد، ترتیبشان عوض می‌شود؛ این داده‌ها نمونه‌ی فرضی‌اند. صفحه‌ی رسمی آن از AI Stock Picker، سیگنال‌های هوشمند و InvestGPT حرف می‌زند. مزیتش این است که چند ابزار پژوهش را یک‌جا می‌بینید، ولی امتیاز بالا به معنای سود قطعی نیست. مثال: نمره‌ی بالای یک سهم مثل نمره‌ی خوب یک دانش‌آموز است؛ نشانه‌ی تلاش است، نه تضمین نتیجه. اگر امتیاز یک سهم بالا بود، اول بپرسید این امتیاز از چه داده‌هایی ساخته شده و در چه بازه‌ای معنا دارد و چه محدودیتی دارد. مناسب کسانی است که وقت پژوهش کمّی دارند و می‌خواهند تصمیمشان را مستندتر کنند. پس امتیاز را به‌عنوان یک ورودی برای بررسی ببینید، نه پاسخ نهایی. حالا برویم سراغ ساخت استراتژی بدون کد و ببینیم زبان طبیعی چطور به قاعده تبدیل می‌شود.'
     },
     {
       id: 10, slug: 'capitalise-ai', kicker: '۰۹ / ابزار ۰۵', title: 'Capitalise.ai',
       titleHtml: 'Capitalise.ai', navTitle: 'Capitalise.ai', accent: '#2DD4BF',
       image: 'assets/images/10-capitalise-ai.svg', time: 65, body: null,
-      notes: 'Capitalise.ai برای کسانی است که نمی‌خواهند کد بنویسند. ایده را به انگلیسی روزمره می‌نویسید و پلتفرم آن را به شرط و اقدام تبدیل می‌کند. در دمو، جمله را ویرایش کنید یا همان نمونه را نگه دارید و دکمه‌ی تبدیل را بزنید. سایت رسمی هم روی ساخت، تست و خودکارسازی سناریو بدون کد تأکید دارد. محدودیت مهم این است که منطق‌های خیلی پیچیده را باید ساده کرد و پشتیبانی بازارها و زبان را در سایت رسمی بررسی کرد. مثال: «اگر RSI زیر سی باشد، خرید کن» جمله‌ی کوتاهی است که به یک قاعده‌ی قابل آزمون تبدیل می‌شود. اگر برنامه‌نویس نیستید ولی می‌خواهید ایده‌تان را خودکار کنید، این دسته را ببینید. برویم سراغ ابزار کدنویسی.'
+      notes: 'Capitalise.ai برای کسانی است که نمی‌خواهند کد بنویسند. ایده را به انگلیسی روزمره می‌نویسید و پلتفرم آن را به شرط و اقدام تبدیل می‌کند. در دمو، جمله را ویرایش کنید یا همان نمونه را نگه دارید و دکمه‌ی تبدیل را بزنید؛ بعد فلوچارت شرط‌ها و اقدام‌ها را می‌بینید. سایت رسمی هم روی ساخت، تست و خودکارسازی سناریو بدون کد تأکید دارد. محدودیت مهم این است که منطق‌های خیلی پیچیده را باید ساده کرد و پشتیبانی بازارها و زبان را در سایت رسمی بررسی کرد. مثال: «اگر RSI زیر سی باشد، خرید کن» جمله‌ی کوتاهی است که به یک قاعده‌ی قابل آزمون تبدیل می‌شود. قبل از اجرای واقعی، حتماً بک‌تست و مدیریت ریسک را اضافه کنید. اگر برنامه‌نویس نیستید ولی می‌خواهید ایده‌تان را خودکار کنید، این دسته را ببینید. حالا برویم سراغ ابزار کدنویسی برای کسانی که کنترل کامل‌تری می‌خواهند و منطق را دقیق‌تر می‌سازند.'
     },
     {
       id: 11, slug: 'quantconnect', kicker: '۱۰ / ابزار ۰۶', title: 'QuantConnect',
       titleHtml: 'QuantConnect', navTitle: 'QuantConnect', accent: '#5A7DFF',
-      image: 'assets/images/11-quantconnect.svg', time: 75, body: null,
-      notes: 'QuantConnect برای کسانی است که می‌خواهند با کد کار کنند. موتور LEAN، بک‌تست، بهینه‌سازی و اجرای زنده را در یک پلتفرم جمع می‌کند و از Python و C# پشتیبانی می‌کند. در دمو، تب‌ها را عوض کنید و بک‌تست را دوباره اجرا کنید؛ منحنی نمونه است. مزیت اصلی، کنترل و انعطاف است، ولی هزینه‌اش دانش برنامه‌نویسی و زمان یادگیری است. مثال: یک استراتژی ساده را می‌نویسید، روی داده‌ی گذشته آزمایش می‌کنید و بعد با احتیاط جلو می‌روید. یادتان باشد بک‌تست خوب به داده و فرض‌های درست وابسته است و عملکرد گذشته تضمین آینده نیست. اگر اهل کد و آزمایش هستید، QuantConnect را جدی بگیرید. حالا همه را کنار هم مقایسه کنیم.'
+      image: 'assets/images/11-quantconnect.svg', time: 70, body: null,
+      notes: 'QuantConnect برای کسانی است که می‌خواهند با کد کار کنند. موتور LEAN، بک‌تست، بهینه‌سازی و اجرای زنده را در یک پلتفرم جمع می‌کند و از Python و C# پشتیبانی می‌کند. در دمو، تب‌ها را عوض کنید و بک‌تست را دوباره اجرا کنید؛ منحنی نمونه است. مزیت اصلی، کنترل و انعطاف است، ولی هزینه‌اش دانش برنامه‌نویسی و زمان یادگیری است. مثال: یک استراتژی ساده را می‌نویسید، روی داده‌ی گذشته آزمایش می‌کنید و بعد با احتیاط جلو می‌روید. یادتان باشد بک‌تست خوب به داده و فرض‌های درست وابسته است و عملکرد گذشته تضمین آینده نیست. اگر اهل کد و آزمایش هستید، QuantConnect را جدی بگیرید. حالا همه را کنار هم مقایسه کنیم و ببینیم هر ابزار برای چه کسی مناسب‌تر است. پس قبل از اتکا به هر منحنی، واریانس، هزینه و داده‌ی خارج از نمونه را بررسی کنید. این کار کمک می‌کند بک‌تست زیبا را با واقعیت اشتباه نگیریم.'
     },
     {
       id: 12, slug: 'comparison', kicker: '۱۱ / مقایسه', title: 'مقایسه‌ی ابزارها',
       titleHtml: 'کدام ابزار،<br><em>برای کدام کار؟</em>', navTitle: 'مقایسه‌ی ابزارها', accent: '#398BFF',
       image: 'assets/images/12-comparison.svg', time: 65, body: null,
-      notes: 'این جدول برای مقایسه‌ی سریع است، نه رتبه‌بندی رسمی. با دکمه‌های فیلتر هر دسته را جدا کنید و اگر خواستید بر اساس خودکارسازی مرتب کنید. اسم‌های انگلیسی را دست‌نخورده گذاشته‌ایم تا ارجاعشان راحت باشد. ستون اجرای سفارش را با احتیاط پر کرده‌ایم؛ چون به پلن، بروکر و اتصال‌ها بستگی دارد و باید در سایت رسمی بررسی شود. مثال: اگر بدون کد هستید، ستون مهارت را ببینید؛ اگر کدنویس هستید، QuantConnect گزینه‌ی جدی است. روی هر ردیف کلیک کنید تا به جزئیات همان ابزار بروید. دقت کنید هیچ ستونی «بهترین» را تعیین نمی‌کند؛ ابزار خوب به مسئله‌ی شما بستگی دارد. برویم سراغ محدودیت‌های مهم.'
+      notes: 'این جدول برای مقایسه‌ی سریع است، نه رتبه‌بندی رسمی. با دکمه‌های فیلتر هر دسته را جدا کنید و اگر خواستید بر اساس خودکارسازی مرتب کنید. اسم‌ها و نام‌های انگلیسی را دست‌نخورده گذاشته‌ایم تا ارجاعشان راحت باشد. ستون اجرای سفارش را با احتیاط پر کرده‌ایم؛ چون به پلن، بروکر و اتصال‌ها بستگی دارد و باید در سایت رسمی بررسی شود. ستون‌های کیفی این جدول ارزیابی این ارائه بر اساس اطلاعات عمومی‌اند. مثال: اگر بدون کد هستید، ستون مهارت را ببینید؛ اگر کدنویس هستید، QuantConnect گزینه‌ی جدی است. روی هر ردیف کلیک کنید تا به جزئیات همان ابزار بروید. دقت کنید هیچ ستونی «بهترین» را تعیین نمی‌کند؛ ابزار خوب به مسئله‌ی شما بستگی دارد. پیشنهاد می‌کنم اول سه ابزار را با یک نیاز واقعی خودتان مقایسه کنید، نه با تبلیغات. حالا برویم سراغ محدودیت‌های مهم و ببینیم اعتماد ما به این ابزارها از کجا می‌آید.'
     },
     {
       id: 13, slug: 'risk', kicker: '۱۲ / مرزهای اعتماد', title: 'مزیت‌ها و محدودیت‌ها',
       titleHtml: 'مزیت‌ها و<br><em>محدودیت‌ها</em>', navTitle: 'مزیت‌ها و محدودیت‌ها', accent: '#FFC857',
-      image: 'assets/images/13-risk.svg', time: 85, body: null,
-      notes: 'اینجا مهم‌ترین بخش است: بیش‌برازش. مدلی که پیچیده‌تر می‌شود، معمولاً روی داده‌ی گذشته بهتر و بهتر می‌شود، اما روی آینده ممکن است شکننده‌تر شود. اسلایدر را حرکت دهید و ببینید ترازو به سمت محدودیت‌ها می‌رود و منحنی آینده افت می‌کند. این اعداد نمونه‌اند و فقط مفهوم را نشان می‌دهند. مثال: دانش‌آموزی که فقط پاسخ‌های یک آزمون را حفظ کرده، در همان آزمون عالی است ولی در آزمون بعدی ممکن است بلنگد. پس به کیفیت داده، تعداد پارامترها و آزمون خارج از نمونه توجه کنید. AI احتمال می‌دهد، نه قطعیت؛ تصمیم و مسئولیت نهایی با انسان است. حالا نگاهی به آینده بیندازیم.'
+      image: 'assets/images/13-risk.svg', time: 75, body: null,
+      notes: 'اینجا مهم‌ترین بخش است: بیش‌برازش. مدلی که پیچیده‌تر می‌شود، معمولاً روی داده‌ی گذشته بهتر و بهتر می‌شود، اما روی آینده ممکن است شکننده‌تر شود. اسلایدر را حرکت دهید و ببینید ترازو به سمت محدودیت‌ها می‌رود و منحنی آینده افت می‌کند؛ این اعداد نمونه‌اند و فقط مفهوم را نشان می‌دهند. هر چه نمودار گذشته زیباتر شد، باید سخت‌تر به آینده شک کرد. مثال: دانش‌آموزی که فقط پاسخ‌های یک آزمون را حفظ کرده، در همان آزمون عالی است ولی در آزمون بعدی ممکن است بلنگد. پس به کیفیت داده، تعداد پارامترها و آزمون خارج از نمونه توجه کنید. AI احتمال می‌دهد، نه قطعیت؛ تصمیم و مسئولیت نهایی با انسان است. حتی یک مدل خوب هم وقتی بازار عوض می‌شود ممکن است ضعیف عمل کند، پس پایش مداوم لازم است. حالا نگاهی به آینده و مسیرهای پیش‌رو بیندازیم و بررسی کنیم کدام مهارت‌ها اهمیت بیشتری پیدا می‌کنند.'
     },
     {
       id: 14, slug: 'future', kicker: '۱۳ / چشم‌انداز', title: 'آینده‌ی ترید با AI',
       titleHtml: 'آینده‌ی ترید<br><em>با AI</em>', navTitle: 'آینده‌ی ترید با AI', accent: '#00D68F',
-      image: 'assets/images/14-future.svg', time: 70, body: null,
-      notes: 'آینده را نباید قطعی دید. چیزی که امروز می‌بینیم، حرکت به سمت دستیارهای عامل، داده‌های چندبازاری، ساخت استراتژی با زبان طبیعی و توضیح‌پذیری بیشتر است. نمونه‌ی امروزی این مسیر، دستیارهای مکالمه‌ای مثل Sidekick در TrendSpider هستند که روی داده و ابزار پلتفرم کار می‌کنند. اما هر قابلیت جدید باید در سایت رسمی بررسی شود و هیچ‌کدام تضمین سود نیست. مثال: یک دستیار خوب مثل همکار پژوهشی است؛ سؤال می‌پرسد، منبع می‌دهد و شما را از جزئیات غرق نمی‌کند، ولی تصمیم را نمی‌گیرد. در شبکه‌ی جهانی بازارها، سرعت واکنش مهم‌تر می‌شود. پس سواد ریسک هم باید هم‌سفر AI باشد. برویم جمع‌بندی کنیم.'
+      image: 'assets/images/14-future.svg', time: 65, body: null,
+      notes: 'آینده را نباید قطعی دید. چیزی که امروز می‌بینیم، حرکت به سمت دستیارهای عامل، داده‌های چندبازاری، ساخت استراتژی با زبان طبیعی و توضیح‌پذیری بیشتر است. نمونه‌ی امروزی این مسیر، دستیارهای مکالمه‌ای مثل Sidekick در TrendSpider هستند که روی داده و ابزار پلتفرم کار می‌کنند. اما هر قابلیت جدید باید در سایت رسمی بررسی شود و هیچ‌کدام تضمین سود نیست. مثال: یک دستیار خوب مثل همکار پژوهشی است؛ سؤال می‌پرسد، منبع می‌دهد و شما را از جزئیات غرق نمی‌کند، ولی تصمیم را نمی‌گیرد. در شبکه‌ی جهانی بازارها، سرعت واکنش مهم‌تر می‌شود و فاصله‌ی بین بازارها کمتر. مهم‌ترین مهارت آینده، پرسیدن سؤال درست و خواندن انتقادی خروجی است. پس سواد ریسک هم باید هم‌سفر AI باشد و انسان یاد بگیرد چگونه خروجی را بسنجد. این‌ها احتمال‌اند، نه پیش‌بینی قطعی. حالا برویم جمع‌بندی کنیم و چند نکته‌ی آخر بگوییم و بدانیم کدام ابزار برای چه کاری ساخته شده است.'
     },
     {
       id: 15, slug: 'closing', kicker: '۱۴ / جمع‌بندی', title: 'جمع‌بندی',
       titleHtml: 'جمع‌بندی', navTitle: 'جمع‌بندی', accent: '#00D68F',
       image: 'assets/images/15-closing.svg', time: 55, body: null,
-      notes: 'جمع‌بندی کوتاه: AI سرعت و دید می‌دهد؛ تصمیم و مسئولیت مال شماست. هر ابزاری که دیدید یک نقطه‌ی قوت دارد و یک محدودیت. قبل از پرداخت پول، سایت رسمی، پلن و بازارهای پشتیبانی‌شده را بررسی کنید و هیچ‌گاه به وعده‌ی سود تضمینی تکیه نکنید. این ارائه آموزشی است و توصیه‌ی مالی نیست. مثال آخر: اگر یک ابزار سیگنال داد، اول از خودتان بپرسید «ریسک این معامله چقدر است و اگر اشتباه کنم چه می‌شود؟» اگر پاسخ روشنی داشتید، ابزار کمکتان کرده است. ممنون که همراه شدید؛ اگر خواستید، دوباره از اسلایدها مرور کنید و منابع رسمی را باز کنید.'
+      notes: 'جمع‌بندی کوتاه: AI سرعت و دید می‌دهد؛ تصمیم و مسئولیت مال شماست. هر ابزاری که دیدید یک نقطه‌ی قوت دارد و یک محدودیت. قبل از پرداخت پول، سایت رسمی، پلن و بازارهای پشتیبانی‌شده را بررسی کنید و هیچ‌گاه به وعده‌ی سود تضمینی تکیه نکنید. این ارائه آموزشی است و توصیه‌ی مالی نیست. مثال آخر: اگر یک ابزار سیگنال داد، اول از خودتان بپرسید «ریسک این معامله چقدر است و اگر اشتباه کنم چه می‌شود؟» اگر پاسخ روشنی داشتید، ابزار کمکتان کرده است. مهم نیست چند ابزار بشناسید؛ مهم این است که بدانید هر کدام را برای چه کاری و با چه محدودیتی به کار ببرید. پس ابزار قوی، معامله‌گر آگاه‌تر می‌سازد، نه معامله‌گر تنبل‌تر. ممنون که همراه شدید؛ اگر خواستید، دوباره از اسلایدها مرور کنید و منابع رسمی را باز کنید. حالا نوبت شماست که انتخاب کنید و مسئولیت تصمیم را بپذیرید.'
     }
   ];
 
@@ -1513,6 +1553,7 @@
         running = false;
         window.cancelAnimationFrame(raf);
         ro.disconnect();
+        releaseCanvas(canvas);
       }
     };
   });
@@ -1532,12 +1573,13 @@
     const simDown = $('#sim-down', root);
     const simReset = $('#sim-reset', root);
     const candles = makeCandles({ count: 18, seed: 20261220, start: 100, drift: 0.1, volatility: 1.55 });
+    const reveal = createReveal();
     let view = null;
     let selected = -1;
     let raf = 0;
     let running = false;
-    let lastTime = 0;
-    let clock = 0;
+    let entered = false;
+    let lastTouchPick = 0;
     let pointer = { x: 0, y: 0 };
     let simState = 100;
 
@@ -1565,7 +1607,7 @@
       }
       ctx.restore();
 
-      drawCandleSeries(ctx, geom, { progress: 1, selected, line: false });
+      drawCandleSeries(ctx, geom, { progress: reveal.value, selected, line: false });
 
       // volume bars
       const maxVolume = Math.max(...candles.map((c) => c.volume));
@@ -1604,14 +1646,19 @@
 
     function frame(timestamp) {
       if (!running) return;
-      lastTime = timestamp;
-      clock = timestamp / 1000;
+      raf = 0;
+      reveal.tick(timestamp);
       draw();
-      raf = window.requestAnimationFrame(frame);
+      if (reveal.active) raf = window.requestAnimationFrame(frame);
     }
 
     function pick(event) {
       if (!view) return;
+      if (event.pointerType === 'touch' && event.type !== 'pointerdown') {
+        const now = performance.now();
+        if (now - lastTouchPick < 33) return;
+        lastTouchPick = now;
+      }
       const rect = canvas.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -1671,18 +1718,25 @@
     return {
       start() {
         running = true;
+        if (!entered) {
+          entered = true;
+          if (prefersReduced()) reveal.finish(); else reveal.reset();
+        }
         resize();
         updateSimulator(100);
-        if (!prefersReduced()) raf = window.requestAnimationFrame(frame);
+        if (reveal.active && !raf) raf = window.requestAnimationFrame(frame);
       },
       stop() {
         running = false;
         window.cancelAnimationFrame(raf);
+        raf = 0;
       },
       destroy() {
         running = false;
         window.cancelAnimationFrame(raf);
+        raf = 0;
         ro.disconnect();
+        releaseCanvas(canvas);
       }
     };
   });
@@ -1713,7 +1767,9 @@
       [0.4, 0.58, 0.78, 0.9, 1]
     ];
     const insetCandles = makeCandles({ count: 26, seed: 313, start: 100, drift: 0.36, volatility: 1.6 });
+    const chartReveal = createReveal();
     let activeStep = 0;
+    let chartStarted = false;
     let nodes = [];
     let view = null;
     let raf = 0;
@@ -1761,7 +1817,7 @@
       ctx.fillText('نمودار تحلیل‌شده (نمونه فرضی)', box.x + box.w - 20, box.y + 27);
       const chartBox = { x: box.x + 24, y: box.y + 40, w: box.w - 48, h: box.h - 54 };
       const geom = candleGeometry(insetCandles, chartBox, 0.08);
-      drawCandleSeries(ctx, geom, { progress: 1, line: true, alpha: 0.92 });
+      drawCandleSeries(ctx, geom, { progress: chartReveal.value, line: true, alpha: 0.92 });
       ctx.restore();
     }
 
@@ -1892,6 +1948,7 @@
       if (!running) return;
       lastTime = timestamp;
       clock = timestamp / 1000;
+      if (activeStep === 4) chartReveal.tick(timestamp);
       draw();
       raf = window.requestAnimationFrame(frame);
     }
@@ -1910,6 +1967,10 @@
       if (nextBtn) {
         nextBtn.textContent = activeStep === 4 ? 'شروع از مرحله‌ی اول' : 'مرحله‌ی بعد';
         nextBtn.insertAdjacentHTML('beforeend', ' <span dir="ltr">←</span>');
+      }
+      if (activeStep === 4 && !chartStarted) {
+        chartStarted = true;
+        if (prefersReduced()) chartReveal.finish(); else chartReveal.reset();
       }
       if (activeStep === 4) stopAuto();
       if (running) draw();
@@ -1964,6 +2025,8 @@
       start() {
         running = true;
         activeStep = 0;
+        chartStarted = false;
+        chartReveal.finish();
         resize();
         syncStep();
         if (!prefersReduced()) {
@@ -1986,6 +2049,7 @@
         window.clearTimeout(startDelay);
         window.cancelAnimationFrame(raf);
         ro.disconnect();
+        releaseCanvas(canvas);
       }
     };
   });
@@ -2078,9 +2142,11 @@
     const toggleButtons = $$('[data-spider-toggle]', root);
     const candles = makeCandles({ count: 46, seed: 777, start: 100, drift: 0.34, volatility: 1.9 });
     const state = { trend: true, levels: true, pattern: false };
+    const reveal = createReveal();
     let view = null;
     let raf = 0;
     let running = false;
+    let entered = false;
     let clock = 0;
 
     const resize = () => { view = fitCanvas(canvas); if (prefersReduced()) draw(0); };
@@ -2109,7 +2175,7 @@
       drawGrid(ctx, width, height, { cols: 7, rows: 5, color: 'rgba(122, 170, 255, 0.06)' });
       const box = { x: 48, y: 42, w: width - 96, h: height - 86 };
       const geom = candleGeometry(candles, box, 0.09, 1);
-      drawCandleSeries(ctx, geom, { progress: 1, line: false, alpha: 0.95 });
+      drawCandleSeries(ctx, geom, { progress: reveal.value, line: false, alpha: 0.95 });
 
       if (state.levels) {
         const recent = candles.slice(-26);
@@ -2206,6 +2272,7 @@
     function frame(timestamp) {
       if (!running) return;
       clock = timestamp / 1000;
+      reveal.tick(timestamp);
       draw(clock);
       raf = window.requestAnimationFrame(frame);
     }
@@ -2222,12 +2289,16 @@
     return {
       start() {
         running = true;
+        if (!entered) {
+          entered = true;
+          if (prefersReduced()) reveal.finish(); else reveal.reset();
+        }
         resize();
         if (prefersReduced()) { draw(0); return; }
         raf = window.requestAnimationFrame(frame);
       },
-      stop() { running = false; window.cancelAnimationFrame(raf); },
-      destroy() { running = false; window.cancelAnimationFrame(raf); ro.disconnect(); }
+      stop() { running = false; window.cancelAnimationFrame(raf); raf = 0; },
+      destroy() { running = false; window.cancelAnimationFrame(raf); raf = 0; ro.disconnect(); releaseCanvas(canvas); }
     };
   });
 
@@ -2237,9 +2308,11 @@
     const toggleButtons = $$('[data-tickeron-toggle]', root);
     const candles = makeCandles({ count: 46, seed: 808, start: 100, drift: 0.26, volatility: 2.25 });
     const state = { pattern: true, signal: true };
+    const reveal = createReveal();
     let view = null;
     let raf = 0;
     let running = false;
+    let entered = false;
     let clock = 0;
 
     const resize = () => { view = fitCanvas(canvas); if (prefersReduced()) draw(0); };
@@ -2265,7 +2338,7 @@
       drawGrid(ctx, width, height, { cols: 7, rows: 5, color: 'rgba(122, 170, 255, 0.06)' });
       const box = { x: 46, y: 42, w: width - 92, h: height - 196 };
       const geom = candleGeometry(candles, box, 0.09, 1);
-      drawCandleSeries(ctx, geom, { progress: 1, line: false, alpha: 0.94 });
+      drawCandleSeries(ctx, geom, { progress: reveal.value, line: false, alpha: 0.94 });
 
       if (state.pattern) {
         const [p1, p2] = findPeaks();
@@ -2345,6 +2418,7 @@
     function frame(timestamp) {
       if (!running) return;
       clock = timestamp / 1000;
+      reveal.tick(timestamp);
       draw(clock);
       raf = window.requestAnimationFrame(frame);
     }
@@ -2361,12 +2435,16 @@
     return {
       start() {
         running = true;
+        if (!entered) {
+          entered = true;
+          if (prefersReduced()) reveal.finish(); else reveal.reset();
+        }
         resize();
         if (prefersReduced()) { draw(0); return; }
         raf = window.requestAnimationFrame(frame);
       },
-      stop() { running = false; window.cancelAnimationFrame(raf); },
-      destroy() { running = false; window.cancelAnimationFrame(raf); ro.disconnect(); }
+      stop() { running = false; window.cancelAnimationFrame(raf); raf = 0; },
+      destroy() { running = false; window.cancelAnimationFrame(raf); raf = 0; ro.disconnect(); releaseCanvas(canvas); }
     };
   });
 
@@ -2656,6 +2734,7 @@
         window.cancelAnimationFrame(raf);
         raf = 0;
         ro.disconnect();
+        releaseCanvas(canvas);
       }
     };
   });
@@ -2878,7 +2957,7 @@
     return {
       start() { update(); },
       stop() {},
-      destroy() { ro.disconnect(); }
+      destroy() { ro.disconnect(); releaseCanvas(canvas); }
     };
   });
 
@@ -3086,8 +3165,8 @@
         if (prefersReduced()) { draw(0); return; }
         raf = window.requestAnimationFrame(frame);
       },
-      stop() { running = false; window.cancelAnimationFrame(raf); },
-      destroy() { running = false; window.cancelAnimationFrame(raf); ro.disconnect(); }
+      stop() { running = false; window.cancelAnimationFrame(raf); raf = 0; },
+      destroy() { running = false; window.cancelAnimationFrame(raf); raf = 0; ro.disconnect(); releaseCanvas(canvas); }
     };
   });
 
@@ -3202,7 +3281,9 @@
     if (dom.dockTitle) dom.dockTitle.textContent = slide.navTitle;
     if (dom.prevBtn) dom.prevBtn.disabled = currentIndex === 0;
     if (dom.nextBtn) dom.nextBtn.disabled = currentIndex === TOTAL - 1;
-    document.title = `${slide.navTitle} | هوش مصنوعی در ترید`;
+    document.title = slide.id === 1
+      ? 'هوش مصنوعی در ترید | ارائه‌ی تعاملی'
+      : `${slide.navTitle} | هوش مصنوعی در ترید`;
   }
 
   function goToSlide(index, options = {}) {
@@ -3604,6 +3685,8 @@
     let running = false;
     let lastTime = 0;
     let pointer = { x: -999, y: -999 };
+    let pendingPointer = null;
+    let pointerFrame = 0;
     let idle = true;
 
     function resize() {
@@ -3657,7 +3740,11 @@
       running = false;
       window.cancelAnimationFrame(raf);
     }
-    function onPointer(event) {
+    function flushPointer() {
+      pointerFrame = 0;
+      if (!pendingPointer) return;
+      const event = pendingPointer;
+      pendingPointer = null;
       pointer = { x: event.clientX, y: event.clientY };
       idle = false;
       if (!prefersReduced() && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)) {
@@ -3670,6 +3757,10 @@
         dom.laser.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
       }
     }
+    function onPointer(event) {
+      pendingPointer = { clientX: event.clientX, clientY: event.clientY };
+      if (!pointerFrame) pointerFrame = window.requestAnimationFrame(flushPointer);
+    }
 
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('pointerdown', onPointer, { passive: true });
@@ -3677,7 +3768,15 @@
       const touch = event.touches && event.touches[0];
       if (touch) onPointer({ clientX: touch.clientX, clientY: touch.clientY });
     }, { passive: true });
-    window.addEventListener('pointerleave', () => { pointer = { x: -999, y: -999 }; idle = true; }, { passive: true });
+    window.addEventListener('pointerleave', () => {
+      pendingPointer = null;
+      if (pointerFrame) {
+        window.cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+      }
+      pointer = { x: -999, y: -999 };
+      idle = true;
+    }, { passive: true });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop(); else start();
     });
