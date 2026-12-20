@@ -815,8 +815,8 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
   .title--sm { font-size: 36px; font-size: clamp(30px, 8.6vw, 40px); }
   .lead { font-size: 20px; font-size: clamp(17px, 4.8vw, 21px); line-height: 1.75; margin-top: 14px; }
   .lead--tight { font-size: 19px; font-size: clamp(16px, 4.5vw, 20px); }
-  .kicker { font-size: 16px; margin-bottom: 10px; }
-  .kicker::before { width: 22px; }
+  .kicker { font-size: 16px; margin-bottom: 10px; white-space: normal; line-height: 1.65; align-items: flex-start; }
+  .kicker::before { width: 22px; margin-top: .72em; flex: 0 0 auto; }
   .badge, .fake-badge, .chip { font-size: 14px; padding: 5px 10px; }
   .btn { min-height: 44px; font-size: 17px; padding: 8px 15px; }
   .btn--small { min-height: 38px; font-size: 15px; }
@@ -828,7 +828,8 @@ input[type="range"].range::-moz-range-thumb { width: 20px; height: 20px; border-
   .cover-title { font-size: 52px; font-size: clamp(38px, 12vw, 56px); line-height: 1.12; }
   .cover-lead { font-size: 20px; line-height: 1.8; margin-top: 16px; }
   .cover-meta { margin-top: 18px; }
-  .cover-hint { margin-top: 20px; font-size: 16px; }
+  .cover-hint { margin-top: 20px; font-size: 16px; display: block; text-align: right; line-height: 1.9; }
+  .cover-hint kbd { display: inline-grid; vertical-align: middle; margin: 0 4px; }
   .cover-visual { height: 360px; order: -1; }
   .cover-art { border-radius: 24px; }
   .cover-float { padding: 9px 11px; border-radius: 14px; }
