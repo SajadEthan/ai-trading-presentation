@@ -178,9 +178,22 @@
 
   function observeResize(elements, callback) {
     if (typeof window.ResizeObserver === 'function') {
-      const observer = new ResizeObserver(() => callback());
+      let frame = 0;
+      const observer = new ResizeObserver(() => {
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          frame = 0;
+          callback();
+        });
+      });
       elements.forEach((el) => { if (el) observer.observe(el); });
-      return observer;
+      return {
+        disconnect() {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+          observer.disconnect();
+        }
+      };
     }
     window.addEventListener('resize', callback);
     return {
