@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".7" cy=".3" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#6C8CFF"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF4FA3" stop-opacity=".32"/><stop offset="1" stop-color="#FF4FA3" stop-opacity="0"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="1100" cy="480" r="280" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g>
+    <rect x="120" y="180" width="660" height="540" rx="34" fill="#131B45" stroke="#6C8CFF" stroke-width="2.5"/>
+    <text x="170" y="240" fill="#F5F7FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="34">کد و منحنی بک‌تست</text>
+    <text x="170" y="274" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">Python / C# — موتور LEAN — نمونه</text>
+    <rect x="170" y="304" width="560" height="232" rx="22" fill="rgba(10,16,48,.8)" stroke="rgba(108,140,255,.35)" stroke-width="2"/>
+    <g font-family="Inter, system-ui, sans-serif" font-size="18">
+      <text x="194" y="344" fill="#FFB3D6">class MomentumCycle(QCAlgorithm):</text>
+      <text x="218" y="378" fill="#D9D6FF">def Initialize(self):</text>
+      <text x="242" y="410" fill="#B7C6FF">self.fast = self.EMA(sym, 20)</text>
+      <text x="242" y="442" fill="#B7C6FF">self.slow = self.EMA(sym, 60)</text>
+      <text x="194" y="486" fill="#FF4FA3">def OnData(self, bar):</text>
+      <text x="242" y="516" fill="#D9D6FF">SetHoldings(sym, 0.5)</text>
+    </g>
+    <text x="170" y="600" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18">بک‌تست خوب به داده و فرض‌های درست وابسته است</text>
+    <text x="170" y="634" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18">عملکرد گذشته تضمین آینده نیست</text>
+    <text x="170" y="684" fill="#FFB3D6" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="38">QuantConnect</text>
+  </g>
+  <g>
+    <rect x="840" y="180" width="640" height="540" rx="34" fill="#131B45" stroke="#FF4FA3" stroke-width="2.5"/>
+    <text x="1160" y="240" text-anchor="middle" fill="#F5F7FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="30">منحنی بک‌تست نمونه</text>
+    <g opacity=".28" stroke="#9aa8ff" stroke-width="2" fill="none"><path d="M900 640V310M900 640H1430"/><path d="M900 560H1430M900 480H1430M900 400H1430"/></g>
+    <path d="M900 630 C960 600 1000 598 1040 566 C1100 520 1130 550 1170 500 C1220 440 1260 470 1300 410 C1340 360 1390 350 1430 322 L1430 640 Z" fill="url(#area)"/>
+    <path d="M900 630 C960 600 1000 598 1040 566 C1100 520 1130 550 1170 500 C1220 440 1260 470 1300 410 C1340 360 1390 350 1430 322" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+    <circle cx="1430" cy="322" r="9" fill="#FFD1E8"/>
+    <text x="1160" y="686" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">نمونه‌ی مفهومی — داده‌ی زنده نیست</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / QUANTCONNECT CODE &amp; EQUITY</text>
+    <text x="70" y="850" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — NOT REAL BACKTEST RESULTS</text>
+  </g>
+</svg>

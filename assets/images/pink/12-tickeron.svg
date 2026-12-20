@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".78" cy=".28" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#6C8CFF"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="480" cy="470" r="280" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g opacity=".25" stroke="#9aa8ff" stroke-width="2" fill="none"><path d="M150 720V180M150 720H1450"/><path d="M150 640H1450M150 560H1450M150 480H1450M150 400H1450M150 320H1450"/></g>
+  <g stroke-width="5">
+    <line x1="250" y1="650" x2="250" y2="560" stroke="#2DE2A6"/><rect x="232" y="590" width="36" height="60" rx="6" fill="#2DE2A6" opacity=".85"/>
+    <line x1="360" y1="612" x2="360" y2="520" stroke="#2DE2A6"/><rect x="342" y="552" width="36" height="60" rx="6" fill="#2DE2A6" opacity=".88"/>
+    <line x1="470" y1="560" x2="470" y2="470" stroke="#2DE2A6"/><rect x="452" y="506" width="36" height="54" rx="6" fill="#2DE2A6" opacity=".88"/>
+    <line x1="590" y1="500" x2="590" y2="392" stroke="#2DE2A6"/><rect x="572" y="444" width="36" height="56" rx="6" fill="#2DE2A6" opacity=".9"/>
+    <line x1="720" y1="470" x2="720" y2="358" stroke="#FF7A59"/><rect x="702" y="410" width="36" height="60" rx="6" fill="#FF7A59" opacity=".85"/>
+    <line x1="850" y1="500" x2="850" y2="396" stroke="#2DE2A6"/><rect x="832" y="442" width="36" height="58" rx="6" fill="#2DE2A6" opacity=".9"/>
+    <line x1="980" y1="458" x2="980" y2="342" stroke="#FF7A59"/><rect x="962" y="396" width="36" height="62" rx="6" fill="#FF7A59" opacity=".85"/>
+    <line x1="1110" y1="480" x2="1110" y2="370" stroke="#2DE2A6"/><rect x="1092" y="418" width="36" height="62" rx="6" fill="#2DE2A6" opacity=".9"/>
+    <line x1="1240" y1="440" x2="1240" y2="330" stroke="#2DE2A6"/><rect x="1222" y="382" width="36" height="58" rx="6" fill="#2DE2A6" opacity=".9"/>
+  </g>
+  <path d="M232 610 C380 560 470 512 590 452 C700 398 760 380 850 454 C930 520 1020 396 1110 430 C1170 452 1222 396 1258 386" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <g stroke="#FF4FA3" stroke-width="3" stroke-dasharray="10 8" fill="none" opacity=".8">
+    <path d="M590 452 C620 380 660 370 720 382"/><path d="M720 382 C760 370 800 410 850 454"/>
+    <path d="M850 454 C890 480 930 450 980 416"/><path d="M980 416 C1030 380 1070 400 1110 430"/>
+  </g>
+  <text x="850" y="300" text-anchor="middle" fill="#FFB3D6" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="27">الگوی نمونه: دو قله</text>
+  <g>
+    <rect x="1120" y="160" width="350" height="190" rx="28" fill="#131B45" stroke="#FFC857" stroke-width="2.5" filter="url(#glow)"/>
+    <text x="1295" y="214" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="25">سیگنال AI (نمونه)</text>
+    <text x="1295" y="254" text-anchor="middle" fill="#D9D6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20">مقایسه‌ی الگو</text>
+    <rect x="1160" y="278" width="270" height="14" rx="7" fill="rgba(255,255,255,.09)"/>
+    <rect x="1160" y="278" width="184" height="14" rx="7" fill="#FF4FA3"/>
+    <text x="1295" y="326" text-anchor="middle" fill="#FFB3D6" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="24">مثبت 68%</text>
+  </g>
+  <g>
+    <rect x="120" y="766" width="1200" height="72" rx="24" fill="#131B45" stroke="rgba(108,140,255,.5)" stroke-width="2"/>
+    <text x="720" y="811" text-anchor="middle" fill="#B7C6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="24">«اعتماد مدل» به معنای سود قطعی نیست؛ عملکرد گذشته تضمین آینده نیست</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / PATTERN vs AI SIGNAL</text>
+    <text x="70" y="868" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — FICTIONAL PATTERN &amp; PROBABILITY</text>
+  </g>
+</svg>

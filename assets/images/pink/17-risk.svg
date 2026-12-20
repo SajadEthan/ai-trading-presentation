@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".75" cy=".25" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#6C8CFF"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="380" cy="480" r="280" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g>
+    <rect x="130" y="180" width="640" height="540" rx="34" fill="#131B45" stroke="#FF4FA3" stroke-width="2.5"/>
+    <text x="450" y="240" text-anchor="middle" fill="#F5F7FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="34">مزیت‌ها و محدودیت‌ها</text>
+    <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">
+      <rect x="170" y="286" width="560" height="86" rx="22" fill="rgba(255,79,163,.12)" stroke="rgba(255,79,163,.4)"/>
+      <text x="200" y="322" fill="#FFB3D6" font-weight="700">مزیت‌ها</text>
+      <text x="200" y="352" fill="#D9D6FF">سرعت، دید سریع‌تر و کاهش کار تکراری</text>
+      <rect x="170" y="392" width="560" height="86" rx="22" fill="rgba(255,122,89,.12)" stroke="rgba(255,122,89,.42)"/>
+      <text x="200" y="428" fill="#FFB49E" font-weight="700">محدودیت‌ها</text>
+      <text x="200" y="458" fill="#D9D6FF">بیش‌برازش، وابستگی به داده و تغییر بازار</text>
+      <rect x="170" y="498" width="560" height="86" rx="22" fill="rgba(108,140,255,.12)" stroke="rgba(108,140,255,.42)"/>
+      <text x="200" y="534" fill="#B7C6FF" font-weight="700">مرز اعتماد</text>
+      <text x="200" y="564" fill="#D9D6FF">AI احتمال می‌دهد؛ تصمیم و مسئولیت با انسان است</text>
+    </g>
+    <text x="450" y="650" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20">مثال: دانش‌آموزی که فقط پاسخ‌های یک آزمون را حفظ کرده</text>
+    <text x="450" y="684" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">داده‌ی نمونه — ارزیابی آموزشی، نه توصیه‌ی مالی</text>
+  </g>
+  <g>
+    <rect x="840" y="180" width="640" height="540" rx="34" fill="#131B45" stroke="#FF7A59" stroke-width="2.5"/>
+    <text x="1160" y="240" text-anchor="middle" fill="#F5F7FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="34">گذشته در برابر آینده</text>
+    <text x="1160" y="276" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">هر چه پیچیدگی بیشتر، گذشته زیباتر و آینده شکننده‌تر</text>
+    <g opacity=".28" stroke="#9aa8ff" stroke-width="2" fill="none"><path d="M910 640V326M910 640H1410"/><path d="M910 560H1410M910 480H1410M910 400H1410"/></g>
+    <path d="M910 620 C980 540 1040 470 1100 420 C1180 356 1280 324 1410 300" fill="none" stroke="#2DE2A6" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M910 620 C980 556 1040 500 1110 470 C1190 430 1290 500 1410 584" fill="none" stroke="#FF7A59" stroke-width="7" stroke-linecap="round" stroke-dasharray="14 10" filter="url(#glow)"/>
+    <text x="1160" y="410" text-anchor="middle" fill="#B8FFE8" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="25">گذشته (نمونه)</text>
+    <text x="1230" y="520" text-anchor="middle" fill="#FFB49E" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="25">آینده (شبیه‌سازی)</text>
+    <text x="1160" y="686" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">از آزمون خارج از نمونه و کنترل ریسک استفاده کن</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / OVERFITTING &amp; TRUST BOUNDARIES</text>
+    <text x="70" y="854" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — ILLUSTRATIVE CURVES ONLY</text>
+  </g>
+</svg>

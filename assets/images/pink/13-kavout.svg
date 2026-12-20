@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".7" cy=".3" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#FFC857"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="380" cy="450" r="280" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g>
+    <rect x="130" y="170" width="700" height="580" rx="34" fill="#131B45" stroke="#FFC857" stroke-width="2.5"/>
+    <text x="180" y="232" fill="#F5F7FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="36">رتبه‌بندی کیفی نمونه</text>
+    <text x="180" y="268" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">امتیازها ساختگی‌اند؛ نمونه‌ی آموزشی</text>
+    <g font-family="Inter, system-ui, sans-serif">
+      <rect x="180" y="304" width="600" height="82" rx="22" fill="rgba(255,79,163,.14)" stroke="#FF4FA3" stroke-width="2"/>
+      <text x="214" y="356" fill="#FFB3D6" font-size="28" font-weight="800">01</text>
+      <text x="286" y="356" fill="#F5F7FF" font-size="30" font-weight="800">NVDA</text>
+      <rect x="430" y="332" width="240" height="18" rx="9" fill="rgba(255,255,255,.08)"/>
+      <rect x="430" y="332" width="206" height="18" rx="9" fill="url(#g)"/>
+      <text x="746" y="356" text-anchor="end" fill="#FFE0A0" font-size="28" font-weight="800">86</text>
+      <rect x="180" y="400" width="600" height="82" rx="22" fill="rgba(108,140,255,.12)" stroke="#6C8CFF" stroke-width="2"/>
+      <text x="214" y="452" fill="#B7C6FF" font-size="28" font-weight="800">02</text>
+      <text x="286" y="452" fill="#F5F7FF" font-size="30" font-weight="800">AVGO</text>
+      <rect x="430" y="428" width="240" height="18" rx="9" fill="rgba(255,255,255,.08)"/>
+      <rect x="430" y="428" width="202" height="18" rx="9" fill="url(#g)"/>
+      <text x="746" y="452" text-anchor="end" fill="#FFE0A0" font-size="28" font-weight="800">84</text>
+      <rect x="180" y="496" width="600" height="82" rx="22" fill="rgba(108,140,255,.12)" stroke="#6C8CFF" stroke-width="2"/>
+      <text x="214" y="548" fill="#B7C6FF" font-size="28" font-weight="800">03</text>
+      <text x="286" y="548" fill="#F5F7FF" font-size="30" font-weight="800">MSFT</text>
+      <rect x="430" y="524" width="240" height="18" rx="9" fill="rgba(255,255,255,.08)"/>
+      <rect x="430" y="524" width="194" height="18" rx="9" fill="url(#g)"/>
+      <text x="746" y="548" text-anchor="end" fill="#FFE0A0" font-size="28" font-weight="800">81</text>
+      <rect x="180" y="592" width="600" height="82" rx="22" fill="rgba(108,140,255,.12)" stroke="#6C8CFF" stroke-width="2"/>
+      <text x="214" y="644" fill="#B7C6FF" font-size="28" font-weight="800">04</text>
+      <text x="286" y="644" fill="#F5F7FF" font-size="30" font-weight="800">LLY</text>
+      <rect x="430" y="620" width="240" height="18" rx="9" fill="rgba(255,255,255,.08)"/>
+      <rect x="430" y="620" width="192" height="18" rx="9" fill="url(#g)"/>
+      <text x="746" y="644" text-anchor="end" fill="#FFE0A0" font-size="28" font-weight="800">80</text>
+    </g>
+    <text x="180" y="716" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">هشدار: امتیاز بالا ≠ سود قطعی</text>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="960" y="220" width="500" height="470" rx="34" fill="#131B45" stroke="#FF4FA3" stroke-width="2.5"/>
+    <text x="1210" y="302" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="56">Kavout</text>
+    <text x="1210" y="352" text-anchor="middle" fill="#FFB3D6" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25">رتبه‌بندی کمّی و پژوهش با AI</text>
+    <g stroke="#6C8CFF" stroke-width="3" fill="none" opacity=".7">
+      <path d="M1040 500 L1120 470 L1190 480 L1260 430 L1340 450 L1400 400"/>
+    </g>
+    <text x="1210" y="570" text-anchor="middle" fill="#B8FFE8" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="28">امتیاز = یک ورودی برای بررسی</text>
+    <text x="1210" y="614" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20">نه پاسخ نهایی و نه تضمین سود</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / QUANT RANKING</text>
+    <text x="70" y="850" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — FICTIONAL SCORES</text>
+  </g>
+</svg>

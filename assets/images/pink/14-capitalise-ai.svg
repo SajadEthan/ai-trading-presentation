@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".3" cy=".3" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#6C8CFF"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="500" cy="470" r="280" fill="#6C8CFF" opacity=".13" filter="url(#soft)"/>
+  <g opacity=".25" stroke="#9aa8ff" stroke-width="2" fill="none"><path d="M140 700V190M140 700H1460"/></g>
+  <g>
+    <rect x="160" y="190" width="1280" height="90" rx="26" fill="#131B45" stroke="#6C8CFF" stroke-width="2"/>
+    <text x="800" y="232" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">When RSI(14) &lt; 30 and price &gt; SMA(200), buy 10% and exit at +5%</text>
+    <text x="800" y="262" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18">جمله‌ی انگلیسی روزمره — دموی مفهومی</text>
+  </g>
+  <g stroke="url(#g)" stroke-width="4" fill="none" opacity=".8"><path d="M800 280 V330"/></g>
+  <g>
+    <rect x="320" y="340" width="420" height="120" rx="26" fill="#131B45" stroke="#6C8CFF" stroke-width="2.5"/>
+    <text x="530" y="384" text-anchor="middle" fill="#B7C6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="22">شرط‌ها</text>
+    <text x="530" y="422" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-size="20">RSI(14) &lt; 30</text>
+  </g>
+  <g>
+    <rect x="860" y="340" width="420" height="120" rx="26" fill="#131B45" stroke="#FF4FA3" stroke-width="2.5"/>
+    <text x="1070" y="384" text-anchor="middle" fill="#FFB3D6" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="22">شرط‌ها</text>
+    <text x="1070" y="422" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-size="20">price &gt; SMA(200)</text>
+  </g>
+  <g stroke="url(#g)" stroke-width="4" fill="none" opacity=".8">
+    <path d="M530 460 V520 H1070 V460"/><path d="M800 520 V580"/>
+  </g>
+  <g>
+    <rect x="520" y="580" width="560" height="120" rx="26" fill="#131B45" stroke="#2DE2A6" stroke-width="2.5" filter="url(#glow)"/>
+    <text x="800" y="624" text-anchor="middle" fill="#B8FFE8" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="22">اقدام‌ها</text>
+    <text x="800" y="662" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-size="20">buy 10% • exit at +5%</text>
+  </g>
+  <g>
+    <rect x="1140" y="580" width="340" height="120" rx="26" fill="#131B45" stroke="#FFC857" stroke-width="2.5"/>
+    <text x="1310" y="624" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="40">Capitalise.ai</text>
+    <text x="1310" y="662" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">استراتژی بدون کد</text>
+  </g>
+  <g>
+    <rect x="150" y="748" width="1280" height="72" rx="24" fill="rgba(255,200,87,.1)" stroke="rgba(255,200,87,.4)" stroke-width="2"/>
+    <text x="790" y="793" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">قبل از اجرای واقعی، بک‌تست و مدیریت ریسک را اضافه کن — منطق ساخته‌شده نمونه است</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / NATURAL LANGUAGE TO FLOW</text>
+    <text x="70" y="868" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — CONCEPTUAL FLOWCHART</text>
+  </g>
+</svg>

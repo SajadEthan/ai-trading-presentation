@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".14" cy=".3" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#6C8CFF"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="1200" cy="420" r="280" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g>
+    <rect x="100" y="150" width="760" height="620" rx="34" fill="#131B45" stroke="#6C8CFF" stroke-width="2"/>
+    <text x="150" y="212" fill="#F5F7FF" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="36">اسکنر نمونه‌ی بازار</text>
+    <text x="150" y="248" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">فیلترها را بزن؛ ردیف‌ها لحظه‌ای مرتب می‌شوند</text>
+    <g font-family="Inter, system-ui, sans-serif">
+      <rect x="150" y="290" width="660" height="64" rx="18" fill="rgba(255,79,163,.14)" stroke="#FF4FA3" stroke-width="2"/>
+      <text x="180" y="329" fill="#FFB3D6" font-size="24" font-weight="700">NVDA</text>
+      <text x="290" y="328" fill="#D9D6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">گپ صعودی + حجم</text>
+      <text x="786" y="329" text-anchor="end" fill="#B8FFE8" font-size="24" font-weight="700">+2.8%</text>
+      <rect x="150" y="374" width="660" height="64" rx="18" fill="rgba(108,140,255,.13)" stroke="#6C8CFF" stroke-width="2"/>
+      <text x="180" y="413" fill="#B7C6FF" font-size="24" font-weight="700">TSLA</text>
+      <text x="290" y="412" fill="#D9D6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">شکست مقاومت</text>
+      <text x="786" y="413" text-anchor="end" fill="#B8FFE8" font-size="24" font-weight="700">+1.9%</text>
+      <rect x="150" y="458" width="660" height="64" rx="18" fill="rgba(108,140,255,.13)" stroke="#6C8CFF" stroke-width="2"/>
+      <text x="180" y="497" fill="#B7C6FF" font-size="24" font-weight="700">AMD</text>
+      <text x="290" y="496" fill="#D9D6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">برگشت از حمایت</text>
+      <text x="786" y="497" text-anchor="end" fill="#B8FFE8" font-size="24" font-weight="700">+1.3%</text>
+      <rect x="150" y="542" width="660" height="64" rx="18" fill="rgba(255,122,89,.13)" stroke="#FF7A59" stroke-width="2"/>
+      <text x="180" y="581" fill="#FFB49E" font-size="24" font-weight="700">COIN</text>
+      <text x="290" y="580" fill="#D9D6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">حجم غیرعادی</text>
+      <text x="786" y="581" text-anchor="end" fill="#B8FFE8" font-size="24" font-weight="700">+4.1%</text>
+      <rect x="150" y="626" width="660" height="64" rx="18" fill="rgba(108,140,255,.13)" stroke="#6C8CFF" stroke-width="2"/>
+      <text x="180" y="665" fill="#B7C6FF" font-size="24" font-weight="700">PLTR</text>
+      <text x="290" y="664" fill="#D9D6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">شکست کانال</text>
+      <text x="786" y="665" text-anchor="end" fill="#B8FFE8" font-size="24" font-weight="700">+1.1%</text>
+    </g>
+    <text x="150" y="730" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18">قیمت‌ها و تیکرها فقط برای نمایش منطق اسکنرند؛ نمونه فرضی</text>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="920" y="200" width="560" height="500" rx="34" fill="#131B45" stroke="#FF4FA3" stroke-width="2.5"/>
+    <text x="1200" y="272" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="52">Trade Ideas</text>
+    <text x="1200" y="316" text-anchor="middle" fill="#FFB3D6" font-family="Vazirmatn, Tahoma, sans-serif" font-size="24">اسکنر لحظه‌ای و ایده‌یابی</text>
+    <path d="M980 400 L1060 370 L1130 390 L1200 330 L1280 350 L1360 290 L1420 300" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1420" cy="300" r="8" fill="#FFD1E8"/>
+    <text x="1200" y="500" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="28">سیگنال نمونه ≠ دستور خرید</text>
+    <text x="1200" y="544" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20">اسکنر فقط می‌گوید شرایط تو برقرار است</text>
+    <text x="1200" y="586" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20">تصمیم و بررسی نهایی با خودت است</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / TRADE IDEAS SCANNER</text>
+    <text x="70" y="850" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — FICTIONAL TICKERS &amp; PRICES</text>
+  </g>
+</svg>

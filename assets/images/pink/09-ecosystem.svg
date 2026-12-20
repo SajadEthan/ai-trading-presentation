@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="470" r="330" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g fill="none" stroke="#8f9cff" stroke-width="1.4" opacity=".55">
+    <circle cx="800" cy="470" r="200" stroke-dasharray="6 12"/>
+    <ellipse cx="800" cy="470" rx="330" ry="120" opacity=".5"/>
+    <ellipse cx="800" cy="470" rx="330" ry="120" opacity=".45" transform="rotate(40 800 470)"/>
+    <ellipse cx="800" cy="470" rx="330" ry="120" opacity=".45" transform="rotate(-49 800 470)"/>
+  </g>
+  <circle cx="800" cy="470" r="130" fill="#131B45" stroke="#FF4FA3" stroke-width="4" filter="url(#glow)"/>
+  <text x="800" y="462" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="34">AI CORE</text>
+  <text x="800" y="502" text-anchor="middle" fill="#FFB3D6" font-family="Vazirmatn, Tahoma, sans-serif" font-size="23">ابزار + انسان</text>
+  <g>
+    <circle cx="800" cy="170" r="54" fill="#131B45" stroke="#FF4FA3" stroke-width="3" filter="url(#glow)"/>
+    <text x="800" y="178" text-anchor="middle" fill="#FFB3D6" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">Trade Ideas</text>
+  </g>
+  <g>
+    <circle cx="1030" cy="295" r="54" fill="#131B45" stroke="#6C8CFF" stroke-width="3" filter="url(#glow)"/>
+    <text x="1030" y="303" text-anchor="middle" fill="#D9D6FF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">TrendSpider</text>
+  </g>
+  <g>
+    <circle cx="1030" cy="645" r="54" fill="#131B45" stroke="#B07CFF" stroke-width="3" filter="url(#glow)"/>
+    <text x="1030" y="653" text-anchor="middle" fill="#E5D6FF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">Tickeron</text>
+  </g>
+  <g>
+    <circle cx="800" cy="770" r="54" fill="#131B45" stroke="#FFC857" stroke-width="3" filter="url(#glow)"/>
+    <text x="800" y="778" text-anchor="middle" fill="#FFE0A0" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">Kavout</text>
+  </g>
+  <g>
+    <circle cx="570" cy="645" r="54" fill="#131B45" stroke="#2DE2A6" stroke-width="3" filter="url(#glow)"/>
+    <text x="570" y="653" text-anchor="middle" fill="#B8FFE8" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">Capitalise.ai</text>
+  </g>
+  <g>
+    <circle cx="570" cy="295" r="54" fill="#131B45" stroke="#8FA8FF" stroke-width="3" filter="url(#glow)"/>
+    <text x="570" y="303" text-anchor="middle" fill="#D9D6FF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="21">QuantConnect</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / SIX TOOLS, SIX CATEGORIES</text>
+    <text x="70" y="862" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — NOT OFFICIAL COMPANY RANKING</text>
+  </g>
+</svg>

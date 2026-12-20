@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".34" cy=".28" r=".95"><stop stop-color="#182060"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#6C8CFF"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF4FA3" stop-opacity=".36"/><stop offset="1" stop-color="#FF4FA3" stop-opacity="0"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#8f9cff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="520" cy="520" r="290" fill="#6C8CFF" opacity=".13" filter="url(#soft)"/>
+  <g opacity=".28" stroke="#9aa8ff" stroke-width="2" fill="none"><path d="M150 710V190M150 710H1470"/><path d="M150 610H1470M150 510H1470M150 410H1470M150 310H1470"/></g>
+  <path d="M150 650 C220 630 260 600 320 596 C390 590 420 540 480 548 C540 556 580 500 640 496 C700 492 740 450 800 440 C860 430 900 400 950 396 L950 710 H150 Z" fill="url(#area)"/>
+  <path d="M150 650 C220 630 260 600 320 596 C390 590 420 540 480 548 C540 556 580 500 640 496 C700 492 740 450 800 440 C860 430 900 400 950 396" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>
+  <line x1="950" y1="200" x2="950" y2="720" stroke="#FFC857" stroke-width="3" stroke-dasharray="12 10"/>
+  <text x="950" y="186" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="26">امروز</text>
+  <text x="560" y="228" text-anchor="middle" fill="#B7C6FF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="26">منحنی سرمایه‌ی نمونه — گذشته</text>
+  <path d="M950 396 C1040 360 1120 420 1200 340 C1280 260 1360 300 1450 210" fill="none" stroke="#FF4FA3" stroke-width="4" stroke-dasharray="14 10" opacity=".85"/>
+  <path d="M950 396 C1030 410 1110 400 1200 440 C1290 480 1370 460 1450 500" fill="none" stroke="#B07CFF" stroke-width="4" stroke-dasharray="14 10" opacity=".7"/>
+  <path d="M950 396 C1040 440 1130 470 1220 540 C1300 600 1380 590 1450 640" fill="none" stroke="#FF7A59" stroke-width="4" stroke-dasharray="14 10" opacity=".8"/>
+  <text x="1250" y="472" text-anchor="middle" fill="#FFB49E" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="44">گذشته ≠ آینده</text>
+  <text x="1250" y="516" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">مسیرهای نامطمئن پس از امروز</text>
+  <g stroke-width="4" opacity=".85">
+    <line x1="200" y1="824" x2="200" y2="792" stroke="#2DE2A6"/><rect x="187" y="800" width="26" height="34" rx="4" fill="#2DE2A6" opacity=".8"/>
+    <line x1="260" y1="818" x2="260" y2="786" stroke="#FF7A59"/><rect x="247" y="794" width="26" height="34" rx="4" fill="#FF7A59" opacity=".8"/>
+    <line x1="320" y1="810" x2="320" y2="774" stroke="#2DE2A6"/><rect x="307" y="782" width="26" height="38" rx="4" fill="#2DE2A6" opacity=".85"/>
+    <line x1="380" y1="802" x2="380" y2="762" stroke="#2DE2A6"/><rect x="367" y="770" width="26" height="42" rx="4" fill="#2DE2A6" opacity=".85"/>
+    <line x1="440" y1="796" x2="440" y2="752" stroke="#FF7A59"/><rect x="427" y="760" width="26" height="44" rx="4" fill="#FF7A59" opacity=".8"/>
+    <line x1="500" y1="788" x2="500" y2="744" stroke="#2DE2A6"/><rect x="487" y="752" width="26" height="44" rx="4" fill="#2DE2A6" opacity=".88"/>
+    <line x1="560" y1="780" x2="560" y2="734" stroke="#2DE2A6"/><rect x="547" y="742" width="26" height="46" rx="4" fill="#2DE2A6" opacity=".88"/>
+    <line x1="620" y1="772" x2="620" y2="724" stroke="#2DE2A6"/><rect x="607" y="732" width="26" height="48" rx="4" fill="#2DE2A6" opacity=".9"/>
+    <line x1="680" y1="766" x2="680" y2="714" stroke="#2DE2A6"/><rect x="667" y="722" width="26" height="52" rx="4" fill="#2DE2A6" opacity=".9"/>
+    <line x1="740" y1="760" x2="740" y2="704" stroke="#FF7A59"/><rect x="727" y="712" width="26" height="56" rx="4" fill="#FF7A59" opacity=".85"/>
+    <line x1="800" y1="752" x2="800" y2="694" stroke="#2DE2A6"/><rect x="787" y="702" width="26" height="58" rx="4" fill="#2DE2A6" opacity=".9"/>
+    <line x1="860" y1="744" x2="860" y2="682" stroke="#2DE2A6"/><rect x="847" y="690" width="26" height="62" rx="4" fill="#2DE2A6" opacity=".92"/>
+  </g>
+  <text x="520" y="868" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20">کندل‌های داده‌ی گذشته — اجرای استراتژی نمونه</text>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / BACKTESTING ON PAST DATA</text>
+    <text x="1450" y="868" text-anchor="end" font-size="15" letter-spacing="3" opacity=".75">PAST PERFORMANCE ≠ FUTURE RESULTS</text>
+  </g>
+</svg>

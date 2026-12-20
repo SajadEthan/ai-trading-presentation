@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".62" cy=".3" r=".95"><stop stop-color="#0b2038"/><stop offset=".55" stop-color="#050b15"/><stop offset="1" stop-color="#02050a"/></radialGradient>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#00d68f"/><stop offset="1" stop-color="#57e6ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".12" stroke="#5a9dff" stroke-width="1"><path d="M0 150h1600M0 300h1600M0 450h1600M0 600h1600M0 750h1600M200 0v900M400 0v900M600 0v900M800 0v900M1000 0v900M1200 0v900M1400 0v900"/></g>
+  <circle cx="1100" cy="480" r="290" fill="#398bff" opacity=".12" filter="url(#soft)"/>
+  <g>
+    <rect x="130" y="170" width="520" height="580" rx="34" fill="#061224" stroke="#398bff" stroke-width="2.5"/>
+    <text x="180" y="232" fill="#f2f7ff" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="34">ماشین‌حساب آموزشی</text>
+    <text x="180" y="268" fill="#8194ae" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">سرمایه، ریسک هر معامله و حد ضرر</text>
+    <text x="180" y="344" fill="#9dc8ff" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22">سرمایه‌ی فرضی</text>
+    <rect x="180" y="364" width="420" height="14" rx="7" fill="rgba(255,255,255,.09)"/>
+    <rect x="180" y="364" width="270" height="14" rx="7" fill="url(#g)"/>
+    <circle cx="450" cy="371" r="13" fill="#00d68f" stroke="#041018" stroke-width="4"/>
+    <text x="600" y="376" text-anchor="end" fill="#00d68f" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="24">10,000</text>
+    <text x="180" y="446" fill="#9dc8ff" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22">ریسک هر معامله</text>
+    <rect x="180" y="466" width="420" height="14" rx="7" fill="rgba(255,255,255,.09)"/>
+    <rect x="180" y="466" width="74" height="14" rx="7" fill="#57e6ff"/>
+    <circle cx="254" cy="473" r="13" fill="#57e6ff" stroke="#041018" stroke-width="4"/>
+    <text x="600" y="478" text-anchor="end" fill="#57e6ff" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="24">1%</text>
+    <text x="180" y="548" fill="#9dc8ff" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22">فاصله‌ی حد ضرر</text>
+    <rect x="180" y="568" width="420" height="14" rx="7" fill="rgba(255,255,255,.09)"/>
+    <rect x="180" y="568" width="150" height="14" rx="7" fill="#ff5c7a"/>
+    <circle cx="330" cy="575" r="13" fill="#ff5c7a" stroke="#041018" stroke-width="4"/>
+    <text x="600" y="580" text-anchor="end" fill="#ff5c7a" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="24">5%</text>
+    <rect x="180" y="626" width="200" height="86" rx="20" fill="rgba(0,214,143,.12)" stroke="#00d68f" stroke-width="2"/>
+    <text x="280" y="666" text-anchor="middle" fill="#8194ae" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17">حجم موقعیت (تقریبی)</text>
+    <text x="280" y="696" text-anchor="middle" fill="#7ef5cd" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="28">2,000</text>
+    <rect x="400" y="626" width="200" height="86" rx="20" fill="rgba(255,92,122,.1)" stroke="#ff5c7a" stroke-width="2"/>
+    <text x="500" y="666" text-anchor="middle" fill="#8194ae" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17">بیشترین زیان مجاز</text>
+    <text x="500" y="696" text-anchor="middle" fill="#ffb3bf" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="28">100</text>
+  </g>
+  <g>
+    <rect x="720" y="170" width="760" height="580" rx="34" fill="#061224" stroke="#00d68f" stroke-width="2.5" filter="url(#glow)"/>
+    <text x="1100" y="232" text-anchor="middle" fill="#f2f7ff" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="900" font-size="32">یک دارایی در برابر چند دارایی</text>
+    <text x="1100" y="266" text-anchor="middle" fill="#8194ae" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">نمونه‌ی فرضی — تقسیم سرمایه معمولاً نوسان را کم می‌کند</text>
+    <g opacity=".28" stroke="#7db8ff" stroke-width="2" fill="none"><path d="M770 286V620M770 620H1430M770 540H1430M770 460H1430M770 380H1430"/></g>
+    <path d="M770 566 C810 528 842 588 878 548 S946 470 986 512 S1056 430 1098 462 S1172 388 1214 424 S1288 340 1330 372 S1398 300 1430 322" fill="none" stroke="#ff5c7a" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M770 566 C814 552 850 546 892 528 S972 506 1014 492 S1094 470 1136 458 S1216 438 1258 428 S1338 408 1380 398 S1418 388 1430 384" fill="none" stroke="#00d68f" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+    <text x="1100" y="660" text-anchor="middle" fill="#ff9eb1" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">یک دارایی — نوسان بیشتر</text>
+    <text x="1100" y="696" text-anchor="middle" fill="#7ef5cd" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21">تقسیم بین چند دارایی — مسیر هموارتر (نمونه)</text>
+    <rect x="860" y="716" width="480" height="22" rx="11" fill="rgba(255,200,87,.14)" stroke="rgba(255,200,87,.4)"/>
+    <text x="1100" y="733" text-anchor="middle" fill="#ffe0a0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15">مثال آموزشی، نه توصیه‌ی مالی</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#cfe6ff" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / POSITION SIZE &amp; RISK</text>
+    <text x="70" y="852" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — EDUCATIONAL EXAMPLE ONLY</text>
+  </g>
+</svg>

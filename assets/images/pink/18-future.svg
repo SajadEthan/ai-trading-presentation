@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".5" r=".95"><stop stop-color="#182260"/><stop offset=".55" stop-color="#0A1030"/><stop offset="1" stop-color="#070b24"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="450" r="340" fill="#6C8CFF" opacity=".12" filter="url(#soft)"/>
+  <g fill="none" stroke="#8f9cff" stroke-width="1.4" opacity=".55">
+    <circle cx="800" cy="450" r="210" stroke-dasharray="5 10"/>
+    <ellipse cx="800" cy="450" rx="320" ry="112" opacity=".5"/>
+    <ellipse cx="800" cy="450" rx="320" ry="112" opacity=".45" transform="rotate(55 800 450)"/>
+    <ellipse cx="800" cy="450" rx="320" ry="112" opacity=".45" transform="rotate(-55 800 450)"/>
+  </g>
+  <g stroke="#FF4FA3" stroke-width="2.4" fill="none" opacity=".7" filter="url(#glow)">
+    <path d="M480 290 C620 220 760 360 800 450"/><path d="M1080 250 C1000 320 860 380 800 450"/>
+    <path d="M1130 540 C1000 580 880 520 800 450"/><path d="M560 640 C660 560 760 500 800 450"/>
+    <path d="M800 160 C840 270 820 360 800 450"/>
+  </g>
+  <g fill="#FF4FA3">
+    <circle cx="480" cy="290" r="9"/><circle cx="1080" cy="250" r="9"/><circle cx="1130" cy="540" r="9"/>
+    <circle cx="560" cy="640" r="9"/><circle cx="800" cy="160" r="9"/>
+  </g>
+  <circle cx="800" cy="450" r="82" fill="#131B45" stroke="#FFC857" stroke-width="3.5" filter="url(#glow)"/>
+  <text x="800" y="444" text-anchor="middle" fill="#F5F7FF" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="27">AI</text>
+  <text x="800" y="478" text-anchor="middle" fill="#FFE0A0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18">همکار پژوهشی</text>
+  <g>
+    <rect x="150" y="756" width="1300" height="84" rx="26" fill="#131B45" stroke="rgba(255,79,163,.5)" stroke-width="2"/>
+    <text x="800" y="794" text-anchor="middle" fill="#FFB3D6" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700" font-size="24">تحلیل سریع‌تر • الگوهای پیچیده‌تر • خودکارسازی • مدیریت بهتر ریسک</text>
+    <text x="800" y="823" text-anchor="middle" fill="#9AA5D0" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19">نظارت انسانی • امنیت اطلاعات • کنترل ریسک</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif" fill="#D9D6FF" opacity=".55">
+    <text x="70" y="84" font-size="20" letter-spacing="5">CONCEPT ART / FUTURE OF AI IN MARKETS</text>
+    <text x="70" y="868" font-size="15" letter-spacing="3" opacity=".75">SAMPLE VISUAL — CONCEPTUAL NETWORK, NOT LIVE DATA</text>
+  </g>
+</svg>
